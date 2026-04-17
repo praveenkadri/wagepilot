@@ -105,9 +105,9 @@ export function Sidebar({ companies, currentCompanyId }: SidebarProps) {
 
       {/* Mobile overlay */}
       {open ? (
-        <div className="md:hidden fixed inset-0 z-40 flex">
+        <div className="md:hidden fixed inset-0 z-40 flex" role="dialog" aria-modal="true">
           <div className="fixed inset-0 bg-black/30" onClick={() => setOpen(false)} />
-          <div className="relative z-50 w-[240px] bg-white border-r border-[#E8DFD8]">
+          <div className="relative z-50 w-[240px] bg-white border-r border-[#E8DFD8]" tabIndex={-1}>
             {inner}
           </div>
         </div>

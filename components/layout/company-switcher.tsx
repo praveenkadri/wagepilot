@@ -24,11 +24,72 @@ export function CompanySwitcher({
   onAddCompany,
 }: CompanySwitcherProps) {
   const [open, setOpen] = React.useState(false);
+  const containerRef = React.useRef<HTMLDivElement | null>(null);
+  const menuRef = React.useRef<HTMLDivElement | null>(null);
+  const [activeIndex, setActiveIndex] = React.useState(-1);
   const currentCompany =
     companies.find((company) => company.id === currentCompanyId) ?? companies[0];
 
+  React.useEffect(() => {
+    if (!open) return;
+
+    function onDocClick(e: MouseEvent) {
+      if (!containerRef.current) return;
+      if (e.target instanceof Node && !containerRef.current.contains(e.target)) {
+        setOpen(false);
+      }
+    }
+
+    function onKey(e: KeyboardEvent) {
+      if (e.key === "Escape") setOpen(false);
+    }
+
+    document.addEventListener("mousedown", onDocClick);
+    window.addEventListener("keydown", onKey);
+
+    // Focus first menuitem when opened
+    const t = setTimeout(() => {
+      const items = menuRef.current?.querySelectorAll<HTMLElement>("[role=menuitem]");
+      if (items && items.length) {
+        items[0].focus();
+        setActiveIndex(0);
+      }
+    }, 0);
+
+    return () => {
+      document.removeEventListener("mousedown", onDocClick);
+      window.removeEventListener("keydown", onKey);
+      clearTimeout(t);
+      setActiveIndex(-1);
+    };
+  }, [open]);
+
+  function onMenuKeyDown(e: React.KeyboardEvent) {
+    const items = menuRef.current?.querySelectorAll<HTMLElement>("[role=menuitem]");
+    if (!items || items.length === 0) return;
+
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      const next = (activeIndex + 1) % items.length;
+      setActiveIndex(next);
+      items[next].focus();
+    }
+
+    if (e.key === "ArrowUp") {
+      e.preventDefault();
+      const prev = (activeIndex - 1 + items.length) % items.length;
+      setActiveIndex(prev);
+      items[prev].focus();
+    }
+
+    if (e.key === "Enter") {
+      const el = items[activeIndex];
+      el?.click();
+    }
+  }
+
   return (
-    <div className="relative">
+    <div className="relative" ref={containerRef}>
       <button
         type="button"
         aria-haspopup="menu"
@@ -50,14 +111,17 @@ export function CompanySwitcher({
       {open ? (
         <div
           role="menu"
-          className="absolute left-0 top-[56px] z-20 w-full rounded-2xl border border-[#E8DFD8] bg-white p-2 shadow-[0_8px_24px_rgba(0,0,0,0.06)]"
+          ref={menuRef}
+          onKeyDown={onMenuKeyDown}
+          tabIndex={-1}
+          className="absolute left-0 top-[56px] z-20 w-full rounded-2xl border border-[#E8DFD8] bg-white p-2 shadow-sm"
         >
           <div className="mb-2 px-2 pt-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#9A9A9A]">
             Switch company
           </div>
 
           <div className="space-y-1">
-            {companies.map((company) => {
+            {companies.map((company, idx) => {
               const active = company.id === currentCompanyId;
               return (
                 <button
@@ -72,6 +136,8 @@ export function CompanySwitcher({
                     "flex w-full items-start justify-between rounded-xl px-3 py-3 text-left transition-colors hover:bg-[#FBF7F3]",
                     active && "bg-[#FBF7F3]"
                   )}
+                  tabIndex={-1}
+                  data-index={idx}
                 >
                   <div className="min-w-0">
                     <div className="truncate text-sm font-medium text-[#1F1F1F]">
