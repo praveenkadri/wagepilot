@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { secondaryNavigation, primaryNavigation } from "@/config/navigation";
 import { cn } from "@/lib/utils";
 import { CompanySwitcher, type CompanySwitcherItem } from "@/components/layout/company-switcher";
+import { useSidebar } from "@/components/layout/sidebar-context";
 
 type SidebarProps = {
   companies: CompanySwitcherItem[];
