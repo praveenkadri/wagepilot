@@ -44,7 +44,7 @@ export function UpcomingPayrollCard() {
           </div>
         </div>
 
-        <div className="rounded-2xl border border-[#E8DFD8] bg-[#FBF7F3] p-5">
+        <Card padding="compact" className="rounded-2xl border border-[#E8DFD8] bg-[#FBF7F3] shadow-none">
           <div className="space-y-3 text-sm">
             <div className="flex items-center justify-between">
               <span className="text-[#6B6B6B]">Gross</span>
@@ -63,7 +63,7 @@ export function UpcomingPayrollCard() {
           <Button variant="ghost" className="mt-5 px-0">
             Review Payroll
           </Button>
-        </div>
+        </Card>
       </CardContent>
     </Card>
   );

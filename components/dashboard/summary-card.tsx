@@ -9,7 +9,7 @@ type SummaryCardProps = {
 export function SummaryCard({ label, value, meta }: SummaryCardProps) {
   return (
     <Card className="h-[120px]">
-      <CardContent className="flex h-full flex-col justify-between p-5">
+      <CardContent padding="compact" className="flex h-full flex-col justify-between">
         <div className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#9A9A9A]">
           {label}
         </div>
