@@ -14,22 +14,19 @@ type SidebarProps = {
 export function Sidebar({ companies, currentCompanyId }: SidebarProps) {
   const pathname = usePathname();
 
-  return (
-    <aside className="fixed left-0 top-0 z-20 flex h-screen w-[240px] flex-col border-r border-[#E8DFD8] bg-white p-5">
+  const { open, setOpen } = useSidebar();
+
+  const inner = (
+    <div className="flex h-full flex-col p-5">
       <div className="mb-6">
         <div className="mb-4 px-1">
           <div className="text-base font-semibold tracking-[-0.02em] text-[#1F1F1F]">
             Wagepilot
           </div>
-          <div className="text-xs text-[#6B6B6B]">
-            Business operating system
-          </div>
+          <div className="text-xs text-[#6B6B6B]">Business operating system</div>
         </div>
 
-        <CompanySwitcher
-          companies={companies}
-          currentCompanyId={currentCompanyId}
-        />
+        <CompanySwitcher companies={companies} currentCompanyId={currentCompanyId} />
       </div>
 
       <nav className="space-y-1">
@@ -41,6 +38,7 @@ export function Sidebar({ companies, currentCompanyId }: SidebarProps) {
             <Link
               key={item.href}
               href={item.href}
+              onClick={() => setOpen(false)}
               className={cn(
                 "flex h-10 items-center gap-3 rounded-[10px] px-3 text-sm font-medium text-[#1F1F1F] transition-colors hover:bg-[#FBF7F3]",
                 active && "bg-[#F6EFE8]"
@@ -70,6 +68,7 @@ export function Sidebar({ companies, currentCompanyId }: SidebarProps) {
               <Link
                 key={item.href}
                 href={item.href}
+                onClick={() => setOpen(false)}
                 className={cn(
                   "flex h-10 items-center gap-3 rounded-[10px] px-3 text-sm font-medium text-[#1F1F1F] transition-colors hover:bg-[#FBF7F3]",
                   active && "bg-[#F6EFE8]"
@@ -93,6 +92,24 @@ export function Sidebar({ companies, currentCompanyId }: SidebarProps) {
           <div className="text-xs text-[#6B6B6B]">Owner</div>
         </div>
       </div>
-    </aside>
+    </div>
   );
-}
+
+  return (
+    <>
+      {/* Desktop sidebar */}
+      <aside className="hidden md:flex fixed left-0 top-0 z-20 h-screen w-[240px] flex-col border-r border-[#E8DFD8] bg-white">
+        {inner}
+      </aside>
+
+      {/* Mobile overlay */}
+      {open ? (
+        <div className="md:hidden fixed inset-0 z-40 flex">
+          <div className="fixed inset-0 bg-black/30" onClick={() => setOpen(false)} />
+          <div className="relative z-50 w-[240px] bg-white border-r border-[#E8DFD8]">
+            {inner}
+          </div>
+        </div>
+      ) : null}
+    </>
+  );
