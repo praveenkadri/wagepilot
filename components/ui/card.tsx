@@ -1,26 +1,34 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
 
-type CardProps = React.HTMLAttributes<HTMLDivElement>;
+type Padding = "default" | "compact";
 
-export function Card({ className, ...props }: CardProps) {
+type CardProps = React.HTMLAttributes<HTMLDivElement> & {
+  padding?: Padding;
+};
+
+const paddingMap: Record<Padding, string> = {
+  default: "p-6",
+  compact: "p-4",
+};
+
+export function Card({ className, padding = "default", ...props }: CardProps) {
   return (
     <div
-      className={cn(
-        "rounded-2xl border border-[#E8DFD8] bg-white shadow-[0_4px_12px_rgba(0,0,0,0.04)]",
-        className
-      )}
+      className={cn("rounded-xl bg-white shadow-sm", paddingMap[padding], className)}
       {...props}
     />
   );
 }
 
-export function CardHeader({ className, ...props }: CardProps) {
-  return <div className={cn("flex flex-col gap-2 p-6", className)} {...props} />;
+export function CardHeader({ className, padding = "default", ...props }: CardProps) {
+  return (
+    <div className={cn("flex flex-col gap-2", paddingMap[padding], className)} {...props} />
+  );
 }
 
-export function CardContent({ className, ...props }: CardProps) {
-  return <div className={cn("p-6 pt-0", className)} {...props} />;
+export function CardContent({ className, padding = "default", ...props }: CardProps) {
+  return <div className={cn(paddingMap[padding], "pt-0", className)} {...props} />;
 }
 
 export function CardTitle({ className, ...props }: React.HTMLAttributes<HTMLHeadingElement>) {
