@@ -114,3 +114,4 @@ export function Sidebar({ companies, currentCompanyId }: SidebarProps) {
       ) : null}
     </>
   );
+    }
