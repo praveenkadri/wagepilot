@@ -2,116 +2,129 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { secondaryNavigation, primaryNavigation } from "@/config/navigation";
 import { cn } from "@/lib/utils";
-import { CompanySwitcher, type CompanySwitcherItem } from "@/components/layout/company-switcher";
-import { useSidebar } from "@/components/layout/sidebar-context";
+import {
+  LayoutGrid,
+  Wallet,
+  Users,
+  FileText,
+  Building2,
+  Settings,
+  ChevronDown,
+  Plus,
+} from "lucide-react";
 
-type SidebarProps = {
-  companies: CompanySwitcherItem[];
-  currentCompanyId: string;
-};
+const primaryNav = [
+  { name: "Dashboard", href: "/", icon: LayoutGrid },
+  { name: "Run Payroll", href: "/run-payroll", icon: Wallet },
+  { name: "Employees", href: "/employees", icon: Users },
+  { name: "Documents", href: "/documents", icon: FileText },
+  { name: "Companies", href: "/companies", icon: Building2 },
+];
 
-export function Sidebar({ companies, currentCompanyId }: SidebarProps) {
+const secondaryNav = [{ name: "Settings", href: "/settings", icon: Settings }];
+
+export function Sidebar() {
   const pathname = usePathname();
 
-  const { open, setOpen } = useSidebar();
-
-  const inner = (
-    <div className="flex h-full flex-col p-5">
-      <div className="mb-6">
-        <div className="mb-4 px-1">
-          <div className="text-base font-semibold tracking-[-0.02em] text-[#1F1F1F]">
-            Wagepilot
+  return (
+    <aside className="hidden w-[240px] border-r border-[var(--border)] bg-[var(--surface-subtle)] lg:flex lg:min-h-screen lg:flex-col lg:justify-between">
+      <div className="px-4 py-4">
+        <Link
+          href="/"
+          className="flex items-center gap-3 rounded-[14px] px-3 py-2 transition-[background-color] duration-[160ms] [transition-timing-function:var(--ease-premium)] hover:bg-[var(--surface-subtle)]"
+        >
+          <div className="flex h-9 w-9 items-center justify-center rounded-[12px] bg-[var(--bronze-500)] text-sm font-semibold text-[var(--text-on-brand)]">
+            W
           </div>
-          <div className="text-xs text-[#6B6B6B]">Business operating system</div>
+
+          <div className="min-w-0">
+            <div className="text-sm font-semibold tracking-[-0.02em] text-text-primary">Wagepilot</div>
+            <div className="text-xs text-text-secondary">Payroll workspace</div>
+          </div>
+        </Link>
+
+        <div className="mt-6 rounded-[14px] border border-[var(--border)] bg-[var(--surface)] p-3">
+          <div className="flex items-start justify-between gap-3">
+            <div className="min-w-0">
+              <div className="truncate text-xs font-semibold uppercase tracking-[0.1em] text-text-muted">Current company</div>
+              <div className="mt-1 truncate text-sm font-medium text-text-primary">Acme Landscaping Inc</div>
+              <div className="mt-0.5 text-xs text-text-secondary">12 employees</div>
+            </div>
+
+            <ChevronDown className="mt-1 h-4 w-4 text-text-muted" />
+          </div>
+
+          <div className="mt-3 flex items-center gap-2.5">
+            <button className="inline-flex h-7 w-7 items-center justify-center rounded-[10px] border border-[var(--border)] bg-[var(--surface)] text-text-secondary transition-[background-color,border-color,color] duration-[160ms] [transition-timing-function:var(--ease-premium)] hover:border-[var(--border-strong)] hover:bg-[var(--surface-subtle)] hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--bronze-300)]">
+              <Plus className="h-3 w-3" />
+            </button>
+
+            <Link
+              href="/companies"
+              className="text-xs font-medium text-text-secondary transition-colors duration-[160ms] hover:text-text-primary"
+            >
+              Manage companies
+            </Link>
+          </div>
         </div>
 
-        <CompanySwitcher companies={companies} currentCompanyId={currentCompanyId} />
+        <nav className="mt-6 space-y-1">
+          {primaryNav.map((item) => {
+            const Icon = item.icon;
+            const active = item.href === "/" ? pathname === "/" : pathname === item.href || pathname.startsWith(`${item.href}/`);
+
+            return (
+              <Link
+                key={item.name}
+                href={item.href}
+                aria-current={active ? "page" : undefined}
+                className={cn(
+                  "flex items-center gap-3 rounded-[12px] border px-3 py-2 text-sm font-medium transition-[background-color,border-color,color] duration-[160ms] [transition-timing-function:var(--ease-premium)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--bronze-300)] focus-visible:ring-offset-1 focus-visible:ring-offset-[var(--surface-subtle)]",
+                  active
+                    ? "border-[var(--attention-200)] bg-[var(--attention-50)] text-[var(--bronze-600)]"
+                    : "border-transparent text-text-secondary hover:border-[var(--border)] hover:bg-[var(--surface-subtle)] hover:text-text-primary"
+                )}
+              >
+                <Icon className="h-4 w-4 shrink-0 text-current" />
+                <span>{item.name}</span>
+              </Link>
+            );
+          })}
+        </nav>
       </div>
 
-      <nav className="space-y-1">
-        {primaryNavigation.map((item) => {
-          const active = pathname === item.href;
-          const Icon = item.icon;
-
-          return (
-            <Link
-              key={item.href}
-              href={item.href}
-              onClick={() => setOpen(false)}
-              className={cn(
-                "flex h-10 items-center gap-3 rounded-[10px] px-3 text-sm font-medium text-[#1F1F1F] transition-colors hover:bg-[#FBF7F3]",
-                active && "bg-[#F6EFE8]"
-              )}
-            >
-              <span
-                className={cn(
-                  "h-4 w-0.5 rounded-full bg-transparent",
-                  active && "bg-[#8C5A3C]"
-                )}
-              />
-              <Icon className="h-4 w-4 text-[#6B6B6B]" />
-              <span>{item.label}</span>
-            </Link>
-          );
-        })}
-      </nav>
-
-      <div className="mt-auto">
-        <div className="mb-3 mt-6 h-px bg-[#E8DFD8]" />
+      <div className="px-4 pb-4">
         <nav className="space-y-1">
-          {secondaryNavigation.map((item) => {
-            const active = pathname === item.href;
+          {secondaryNav.map((item) => {
             const Icon = item.icon;
 
             return (
               <Link
-                key={item.href}
+                key={item.name}
                 href={item.href}
-                onClick={() => setOpen(false)}
-                className={cn(
-                  "flex h-10 items-center gap-3 rounded-[10px] px-3 text-sm font-medium text-[#1F1F1F] transition-colors hover:bg-[#FBF7F3]",
-                  active && "bg-[#F6EFE8]"
-                )}
+                className="flex items-center gap-3 rounded-[12px] border border-transparent px-3 py-2 text-sm font-medium text-text-secondary transition-[background-color,border-color,color] duration-[160ms] [transition-timing-function:var(--ease-premium)] hover:border-[var(--border)] hover:bg-[var(--surface-subtle)] hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--bronze-300)] focus-visible:ring-offset-1 focus-visible:ring-offset-[var(--surface-subtle)]"
               >
-                <span
-                  className={cn(
-                    "h-4 w-0.5 rounded-full bg-transparent",
-                    active && "bg-[#8C5A3C]"
-                  )}
-                />
-                <Icon className="h-4 w-4 text-[#6B6B6B]" />
-                <span>{item.label}</span>
+                <Icon className="h-4 w-4 shrink-0" />
+                <span>{item.name}</span>
               </Link>
             );
           })}
         </nav>
 
-        <div className="mt-4 rounded-xl border border-[#E8DFD8] bg-[#FAF7F4] px-3 py-3">
-          <div className="text-sm font-medium text-[#1F1F1F]">Praveen</div>
-          <div className="text-xs text-[#6B6B6B]">Owner</div>
-        </div>
-      </div>
-    </div>
-  );
-
-  return (
-    <>
-      {/* Desktop sidebar */}
-      <aside className="hidden md:flex fixed left-0 top-0 z-20 h-screen w-[240px] flex-col border-r border-[#E8DFD8] bg-white">
-        {inner}
-      </aside>
-
-      {/* Mobile overlay */}
-      {open ? (
-        <div className="md:hidden fixed inset-0 z-40 flex" role="dialog" aria-modal="true">
-          <div className="fixed inset-0 bg-black/30" onClick={() => setOpen(false)} />
-          <div className="relative z-50 w-[240px] bg-white border-r border-[#E8DFD8]" tabIndex={-1}>
-            {inner}
+        <div className="mt-6 rounded-[14px] border border-[var(--border)] bg-[var(--surface)] p-3 text-sm text-text-secondary">
+          <div className="mb-2 text-xs font-semibold uppercase tracking-[0.1em] text-text-muted">Account</div>
+          <div className="flex items-center gap-2.5">
+            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--bronze-100)] text-sm font-semibold text-[var(--bronze-600)]">
+              PK
+            </div>
+            <div>
+              <div className="text-sm font-medium text-text-primary">Praveen Kadri</div>
+              <div className="text-xs text-text-muted">Admin</div>
+            </div>
           </div>
         </div>
-      ) : null}
-    </>
+      </div>
+    </aside>
   );
-    }
+}

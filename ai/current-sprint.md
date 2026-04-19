@@ -1,20 +1,23 @@
 # Current Sprint
 
 ## Goal
-Build core payroll flow and app shell.
+Build the core payroll flow, app shell, and shared visual system with Nuvra branding.
 
-## Focus Areas
-- App shell (sidebar + header + company switcher)
-- Payroll flow (Step 1 → Step 3 → Success)
+## Focus areas
+- App shell: sidebar, header, company switcher
+- Payroll flow: Select -> Enter pay -> Review -> Confirm -> Success
 - Employee list basic UI
 - Authentication pages
+- Shared semantic/token usage cleanup
 
 ## Constraints
 - Keep UI minimal
-- Ensure companyId flows everywhere
+- Ensure `companyId` flows everywhere
 - Avoid premature optimization
+- Prefer reusable patterns over one-off fixes
 
-## Definition of Done
+## Definition of done
 - Clean UI
 - Reusable components
 - Works for multi-company
+- Uses canonical brand and token rules consistently

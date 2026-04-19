@@ -7,34 +7,38 @@ applyTo: "**/features/payroll/**"
 ## Purpose
 All payroll-related code must be safe, explicit, and multi-company aware.
 
-## Critical Rules
-- ALWAYS require `companyId`
-- NEVER process payroll without explicit company context
-- Payroll flows must be step-based:
-  - Step 1: Select employees
-  - Step 2: Enter pay
-  - Step 3: Review
-  - Step 4: Confirm
+## Critical rules
+- Always require `companyId`
+- Never process payroll without explicit company context
+- Payroll flows must follow the canonical sequence:
+  1. Select employees
+  2. Enter pay
+  3. Review
+  4. Confirm / submit
+  5. Success state
 
-## UX Rules
-- Show summary before final submission
+## UX rules
+- Show a summary before final submission
 - Prevent accidental payroll runs
-- Use clear labels (no jargon)
+- Use clear labels and plain English
+- Highlight non-critical issues with Attention, not Error
+- Require explicit confirmation before submission
 
-## Data Rules
+## Data rules
 - Employee data must be filtered by `companyId`
-- Payroll runs must store:
+- Payroll runs should store at minimum:
   - companyId
   - createdBy
   - timestamp
   - status
 
-## Code Expectations
-- Use typed models (PayrollRun, PayItem, Employee)
-- Keep logic separate from UI
-- Prefer hooks/services for calculations
+## Code expectations
+- Use typed models such as `PayrollRun`, `PayItem`, and `Employee`
+- Keep payroll logic separate from UI components
+- Prefer hooks/services/selectors for calculations and transformations
+- Keep review calculations transparent and testable
 
 ## Avoid
 - Hidden calculations in UI components
 - Implicit assumptions about employee data
-- Bulk operations without confirmation
+- Bulk operations without review and confirmation

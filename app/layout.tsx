@@ -1,17 +1,25 @@
-import type { ReactNode } from "react";
-import { AppShell } from "@/components/layout/app-shell";
+import "./globals.css";
+import type { Metadata } from "next";
+import { Inter } from "next/font/google";
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+});
+
+export const metadata: Metadata = {
+  title: "Wagepilot",
+  description: "Payroll, employee records, and documents for modern small businesses.",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
   return (
-    <html lang="en">
-      <body>
-        <AppShell>{children}</AppShell>
-      </body>
+    <html lang="en" className={inter.variable}>
+      <body suppressHydrationWarning>{children}</body>
     </html>
   );
 }
-
-export const metadata = {
-  title: "Wagepilot",
-  description: "Calm payroll and employee management",
-};

@@ -2,37 +2,39 @@
 applyTo: "**/app/**, **/pages/**, **/screens/**"
 ---
 
-# UI Instructions (Wagepilot)
+# UI Instructions
 
-## Core Principles
+## Core principles
 - Calm, minimal, premium UI
 - One primary CTA per screen
-- Company context must always be visible
+- Company context must always be visible in the app
+- Use Nuvra as the visible product/brand name
 
-## Layout Rules
-- Max width: 1200px
+## Layout rules
+- Marketing: 1440px desktop frame, ~1200px content max-width
+- App shell: 1440px target frame, sidebar + fluid main content
 - Use whitespace over borders
-- Avoid clutter
+- Avoid clutter and avoid stacking too many card layers
 
-## Component Usage
+## Component usage
 - Prefer reusable components
-- Use:
-  - Card
-  - Button
-  - Input
-  - Section blocks
+- Prefer semantic tokens over raw color values
+- Use cards, buttons, inputs, badges, alerts, and structured section blocks
 
 ## Avoid
-- Dense tables
-- Too many actions
-- Overuse of color
+- Dense tables without responsive fallback
+- Too many visible actions in one region
+- Overuse of color, especially red
+- Decorative motion or gradients unless explicitly requested
 
 ## Interaction
 - Inline validation
 - Clear success states
 - Guided flows
+- Strong review and confirmation before payroll submission
 
 ## Copy
 - Plain English only
 - Short labels
 - No jargon
+- Calm, factual, trustworthy tone
