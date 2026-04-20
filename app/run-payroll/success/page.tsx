@@ -5,12 +5,11 @@ import { Card } from "@/components/ui/card";
 import { buttonVariants } from "@/components/ui/button";
 import { StatusBadge } from "@/components/ui/status-badge";
 import {
-  NextStepsSection,
-  ReassuranceStrip,
-  ReportsAndActions,
   type NextStepItem,
   type ReportItem,
 } from "@/components/run-payroll/payroll-success-sections";
+import { ProcessedRecordSections } from "@/components/run-payroll/processed-record-sections";
+import { resolveScenario, successScenarios } from "@/lib/run-payroll/scenarios";
 import { cn } from "@/lib/utils";
 
 type PayrollSuccessData = {
@@ -44,7 +43,7 @@ type PayrollSuccessPageProps = {
 };
 
 function buildSuccessData(searchParams?: PayrollSuccessPageProps["searchParams"]): PayrollSuccessData {
-  const scenario = searchParams?.scenario;
+  const scenario = resolveScenario(searchParams?.scenario, successScenarios, "standard");
   const includedEmployees = searchParams?.employees ? Number.parseInt(searchParams.employees, 10) : 18;
 
   return {
@@ -236,12 +235,10 @@ export default function PayrollSuccessPage({ searchParams }: PayrollSuccessPageP
           </div>
         </Card>
 
-        <NextStepsSection title="System events" items={nextSteps} />
-
-        <ReportsAndActions reports={reports} recommendedActions={[]} />
-
-        <ReassuranceStrip
-          message="All payroll runs are stored and available for audit and reporting."
+        <ProcessedRecordSections
+          nextSteps={nextSteps}
+          reports={reports}
+          reassuranceMessage="All payroll runs are stored and available for audit and reporting."
           primaryAction={{ label: "View payroll history", href: "/payroll" }}
           secondaryAction={{ label: "Contact support", href: "/settings" }}
         />

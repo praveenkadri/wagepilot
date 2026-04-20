@@ -1,10 +1,10 @@
 import { buttonVariants } from "@/components/ui/button";
+import { StickyActionBar } from "@/components/layout/sticky-action-bar";
 import { cn } from "@/lib/utils";
 
 export function StepTwoStickyFooter() {
   return (
-    <div className="sticky-action-bar">
-      <div className="sticky-action-bar__inner sm:px-6">
+    <StickyActionBar innerClassName="sm:px-6">
         <div>
           <div className="text-sm font-medium text-text-primary">
             4 employees included · 1 item still needs review
@@ -23,7 +23,6 @@ export function StepTwoStickyFooter() {
             Continue to review
           </button>
         </div>
-      </div>
-    </div>
+    </StickyActionBar>
   );
 }

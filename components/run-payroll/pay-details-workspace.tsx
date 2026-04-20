@@ -5,12 +5,10 @@ import { useRouter } from "next/navigation";
 import { Card } from "@/components/ui/card";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { CalmErrorState } from "@/components/run-payroll/calm-error-state";
+import { EmployeePayTable } from "@/components/run-payroll/employee-pay-table";
 import { EmployeeEditPanel } from "@/components/run-payroll/employee-edit-panel";
-import { EmployeePayRow } from "@/components/run-payroll/employee-pay-row";
-import { PayrollSummaryCard } from "@/components/run-payroll/payroll-summary-card";
+import { PayrollSummaryRail } from "@/components/run-payroll/payroll-summary-rail";
 import { StickyFooterActions } from "@/components/run-payroll/sticky-footer-actions";
-import { TrustCard } from "@/components/run-payroll/trust-card";
-import { WarningsCard } from "@/components/run-payroll/warnings-card";
 import {
   computeEmployee,
   computeTotals,
@@ -333,66 +331,20 @@ export function PayDetailsWorkspace({
             </div>
           ) : null}
 
-          <div className="data-table-shell">
-            <div className="border-b border-[var(--border)] px-5 py-3.5 sm:px-6">
-              <h2 className="text-[1.05rem] font-semibold tracking-[-0.018em] text-text-primary">
-                Employee pay details
-              </h2>
-              <p className="mt-1 text-sm leading-6 text-text-secondary">
-                Review each employee line, then open details to adjust earnings and deductions.
-              </p>
-              {employees.length > 12 ? (
-                <p className="mt-2 text-xs text-text-muted">Large payroll run detected. Headers remain visible while scrolling.</p>
-              ) : null}
-            </div>
-
-            {hasZeroSelectedState ? (
-              <div className="border-b border-[var(--border)] px-5 py-5 sm:px-6">
-                <p className="text-sm font-medium text-text-primary">No employees are currently selected for this payroll.</p>
-                <p className="mt-1 text-sm text-text-secondary">Select at least one eligible employee to continue to review.</p>
-                <Button
-                  type="button"
-                  size="md"
-                  className="mt-3"
-                  onClick={() => {
-                    setEmployees((current) =>
-                      current.map((employee) => ({
-                        ...employee,
-                        excluded: Boolean(getBlockingSetupReason(employee)),
-                      }))
-                    );
-                  }}
-                >
-                  Select employees
-                </Button>
-              </div>
-            ) : null}
-
-            <div className="max-h-[560px] overflow-auto">
-              <table className="data-table">
-                <thead className="sticky top-0 z-10">
-                  <tr>
-                    <th className="px-5 py-2">Employee</th>
-                    <th className="px-5 py-2">Pay type</th>
-                    <th className="px-5 py-2">Status</th>
-                    <th className="px-5 py-2">Estimated gross</th>
-                    <th className="px-5 py-2">Include</th>
-                  </tr>
-                </thead>
-
-                <tbody>
-                  {employees.map((employee) => (
-                    <EmployeePayRow
-                      key={employee.id}
-                      employee={employee}
-                      onEdit={() => openEmployeePanel(employee.id)}
-                      onToggleIncluded={(included) => handleIncludeToggle(employee.id, included)}
-                    />
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
+          <EmployeePayTable
+            employees={employees}
+            hasZeroSelectedState={hasZeroSelectedState}
+            onOpenEmployee={openEmployeePanel}
+            onToggleIncluded={handleIncludeToggle}
+            onSelectEmployees={() => {
+              setEmployees((current) =>
+                current.map((employee) => ({
+                  ...employee,
+                  excluded: Boolean(getBlockingSetupReason(employee)),
+                }))
+              );
+            }}
+          />
 
           {selectedEmployee && selectedEmployeeIssue ? (
             <div className="rounded-[12px] border border-[var(--attention-200)] bg-[var(--attention-50)] px-4 py-3 text-sm">
@@ -417,11 +369,7 @@ export function PayDetailsWorkspace({
           ) : null}
         </div>
 
-        <aside className="space-y-3 animate-[payroll-rail-in_200ms_ease-out] xl:sticky xl:top-24 xl:self-start">
-          <PayrollSummaryCard totals={totals} />
-          <WarningsCard warnings={warnings} />
-          <TrustCard />
-        </aside>
+        <PayrollSummaryRail totals={totals} warnings={warnings} />
       </div>
 
       <StickyFooterActions

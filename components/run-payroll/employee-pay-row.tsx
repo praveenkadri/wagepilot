@@ -1,6 +1,8 @@
 import { cn } from "@/lib/utils";
+import { CheckboxInput } from "@/components/ui/input";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { computeEmployee, formatCurrency, getBlockingSetupReason } from "@/lib/run-payroll/calculations";
+import { employeeRowStatus } from "@/lib/run-payroll/status-mappings";
 import type { EmployeePayrollLine } from "@/lib/run-payroll/types";
 
 type EmployeePayRowProps = {
@@ -14,39 +16,24 @@ function getStatus(employee: EmployeePayrollLine): {
   tone: "success" | "attention" | "info" | "error" | "neutral";
 } {
   if (employee.excluded) {
-    return {
-      label: "Excluded",
-      tone: "neutral",
-    };
+    return employeeRowStatus.excluded;
   }
 
   const computed = computeEmployee(employee);
 
   if (computed.issues.some((issue) => issue.severity === "blocking")) {
-    return {
-      label: "Blocking issue",
-      tone: "error",
-    };
+    return employeeRowStatus.blocking;
   }
 
   if (computed.issues.some((issue) => issue.severity === "warning")) {
-    return {
-      label: "Needs review",
-      tone: "attention",
-    };
+    return employeeRowStatus.warning;
   }
 
   if (computed.issues.some((issue) => issue.severity === "informational")) {
-    return {
-      label: "Review note",
-      tone: "info",
-    };
+    return employeeRowStatus.informational;
   }
 
-  return {
-    label: "Ready",
-    tone: "success",
-  };
+  return employeeRowStatus.ready;
 }
 
 export function EmployeePayRow({ employee, onEdit, onToggleIncluded }: EmployeePayRowProps) {
@@ -103,12 +90,11 @@ export function EmployeePayRow({ employee, onEdit, onToggleIncluded }: EmployeeP
           className="inline-flex items-center gap-2 text-[11px] text-text-secondary"
           onClick={(event) => event.stopPropagation()}
         >
-          <input
-            type="checkbox"
+          <CheckboxInput
             checked={!employee.excluded}
             onChange={(event) => onToggleIncluded(event.target.checked)}
             onClick={(event) => event.stopPropagation()}
-            className="h-4 w-4 rounded border-[var(--border-strong)] transition-colors duration-150 ease-out"
+            className="duration-150 ease-out"
             aria-label={`Include ${employee.name} in payroll`}
           />
           Include

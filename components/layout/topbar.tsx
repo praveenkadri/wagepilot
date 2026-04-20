@@ -1,6 +1,7 @@
 "use client";
 
 import { Bell, Search, Sparkles } from "lucide-react";
+import { Input } from "@/components/ui/input";
 
 export function Topbar() {
   return (
@@ -13,10 +14,10 @@ export function Topbar() {
         <div className="ml-auto flex items-center gap-2.5">
           <label className="group relative hidden w-[300px] sm:block">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-text-muted transition-colors duration-[160ms] group-focus-within:text-[var(--bronze-500)]" />
-            <input
+            <Input
               type="text"
               placeholder="Search employees, payroll runs, or documents"
-              className="input-field h-9 rounded-full border-[var(--border)] bg-[var(--surface)] pl-10 pr-4 text-sm"
+              className="h-9 rounded-full border-[var(--border)] bg-[var(--surface)] pl-10 pr-4 text-sm"
             />
           </label>
 

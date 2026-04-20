@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { CircleAlert, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Input, Textarea } from "@/components/ui/input";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { computeEmployee, formatCurrency } from "@/lib/run-payroll/calculations";
 import type { EmployeePayrollLine } from "@/lib/run-payroll/types";
@@ -16,10 +17,10 @@ type EmployeeEditPanelProps = {
 };
 
 const inputClass =
-  "input-field mt-1";
+  "mt-1";
 
 const textareaClass =
-  "textarea-field mt-1";
+  "mt-1";
 
 function toNumber(value: string): number {
   const parsed = Number(value);
@@ -211,7 +212,7 @@ export function EmployeeEditPanel({
                 {draft.payType === "Hourly" ? (
                   <label className="text-xs text-text-secondary">
                     Regular hours
-                    <input
+                    <Input
                       type="number"
                       min={0}
                       className={inputClass}
@@ -222,7 +223,7 @@ export function EmployeeEditPanel({
                 ) : (
                   <label className="text-xs text-text-secondary sm:col-span-2">
                     Salary amount
-                    <input
+                    <Input
                       type="number"
                       min={0}
                       className={inputClass}
@@ -234,7 +235,7 @@ export function EmployeeEditPanel({
 
                 <label className="text-xs text-text-secondary">
                   Overtime hours
-                  <input
+                  <Input
                     type="number"
                     min={0}
                     className={inputClass}
@@ -245,7 +246,7 @@ export function EmployeeEditPanel({
 
                 <label className="text-xs text-text-secondary">
                   Bonus
-                  <input
+                  <Input
                     type="number"
                     min={0}
                     className={inputClass}
@@ -261,7 +262,7 @@ export function EmployeeEditPanel({
               <div className="grid gap-3 sm:grid-cols-2">
                 <label className="text-xs text-text-secondary">
                   Vacation pay
-                  <input
+                  <Input
                     type="number"
                     min={0}
                     className={inputClass}
@@ -272,7 +273,7 @@ export function EmployeeEditPanel({
 
                 <label className="text-xs text-text-secondary">
                   Reimbursements
-                  <input
+                  <Input
                     type="number"
                     min={0}
                     className={inputClass}
@@ -283,7 +284,7 @@ export function EmployeeEditPanel({
 
                 <label className="text-xs text-text-secondary sm:col-span-2">
                   One-time deductions
-                  <input
+                  <Input
                     type="number"
                     min={0}
                     className={inputClass}
@@ -298,7 +299,7 @@ export function EmployeeEditPanel({
               <h4 className="text-[10px] font-semibold uppercase tracking-[0.11em] text-text-muted/90">Notes</h4>
               <label className="text-xs text-text-secondary">
                 Payroll notes
-                <textarea
+                <Textarea
                   className={textareaClass}
                   value={draft.notes}
                   onChange={(event) => updateDraft("notes", event.target.value)}

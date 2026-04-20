@@ -5,13 +5,7 @@ import { useRouter } from "next/navigation";
 import { AppShell } from "@/components/layout/app-shell";
 import { Card } from "@/components/ui/card";
 import { ProgressStepper } from "@/components/run-payroll/progress-stepper";
-
-const checklist = [
-  "Preparing employee payments",
-  "Generating pay statements",
-  "Recording payroll reporting entries",
-  "Finalizing remittance records",
-];
+import { payrollProcessingChecklist } from "@/lib/run-payroll/mock-data";
 
 export default function PayrollProcessingPage() {
   const router = useRouter();
@@ -39,7 +33,7 @@ export default function PayrollProcessingPage() {
           </p>
 
           <ul className="mx-auto mt-6 max-w-[480px] space-y-2 text-left text-sm text-text-secondary">
-            {checklist.map((item) => (
+            {payrollProcessingChecklist.map((item) => (
               <li key={item} className="rounded-[12px] border border-[var(--border)] bg-[var(--surface-subtle)] px-3 py-2">
                 {item}
               </li>

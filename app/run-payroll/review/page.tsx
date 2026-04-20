@@ -1,5 +1,6 @@
 import { AppShell } from "@/components/layout/app-shell";
 import { ReviewScreen } from "@/components/run-payroll/review-screen";
+import { resolveScenario, reviewScenarios } from "@/lib/run-payroll/scenarios";
 
 type RunPayrollReviewPageProps = {
   searchParams?: {
@@ -10,12 +11,7 @@ type RunPayrollReviewPageProps = {
 
 export default function RunPayrollReviewPage({ searchParams }: RunPayrollReviewPageProps) {
   const forceZeroPayroll = searchParams?.scenario === "zero-payroll";
-  const reviewScenario =
-    searchParams?.scenario === "variance"
-    || searchParams?.scenario === "remittance-unavailable"
-    || searchParams?.scenario === "reports-pending"
-      ? searchParams.scenario
-      : "default";
+  const reviewScenario = resolveScenario(searchParams?.scenario, reviewScenarios, "default");
 
   const initialState =
     searchParams?.state === "loading" || searchParams?.state === "error"

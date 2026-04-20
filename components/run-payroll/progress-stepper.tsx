@@ -1,17 +1,17 @@
 import Link from "next/link";
 import { cn } from "@/lib/utils";
+import { payrollWorkflowSteps } from "@/lib/run-payroll/mock-data";
 
-const steps = ["Pay period", "Pay details", "Review", "Submitted"];
-const stepHrefs = ["/run-payroll", "/run-payroll/step-2", "/run-payroll/review", "/run-payroll/processing"];
+type WorkflowStep = 1 | 2 | 3 | 4;
 
 type ProgressStepperProps = {
-  currentStep: 1 | 2 | 3 | 4;
+  currentStep: WorkflowStep;
 };
 
-export function ProgressStepper({ currentStep }: ProgressStepperProps) {
+export function WorkflowStepper({ currentStep }: ProgressStepperProps) {
   return (
     <ol className="grid gap-2.5 sm:grid-cols-4">
-      {steps.map((step, index) => {
+      {payrollWorkflowSteps.map((step, index) => {
         const stepNumber = index + 1;
         const complete = stepNumber < currentStep;
         const active = stepNumber === currentStep;
@@ -47,16 +47,16 @@ export function ProgressStepper({ currentStep }: ProgressStepperProps) {
                       : "text-text-secondary"
                 )}
               >
-                {step}
+                {step.label}
               </span>
             </div>
           </div>
         );
 
         return (
-          <li key={step}>
+          <li key={step.label}>
             {clickable ? (
-              <Link href={stepHrefs[index]} aria-label={`Go to ${step}`}>
+              <Link href={step.href} aria-label={`Go to ${step.label}`}>
                 {content}
               </Link>
             ) : (
@@ -68,3 +68,5 @@ export function ProgressStepper({ currentStep }: ProgressStepperProps) {
     </ol>
   );
 }
+
+export { WorkflowStepper as ProgressStepper };

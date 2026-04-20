@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { cn } from "@/lib/utils";
+import { StickyActionBar } from "@/components/layout/sticky-action-bar";
 import { Button, buttonVariants } from "@/components/ui/button";
 
 type StickyFooterActionsProps = {
@@ -24,8 +25,7 @@ export function StickyFooterActions({
   primaryHint,
 }: StickyFooterActionsProps) {
   return (
-    <div className="sticky-action-bar">
-      <div className="sticky-action-bar__inner sm:flex-row sm:items-center sm:justify-between">
+    <StickyActionBar innerClassName="sm:flex-row sm:items-center sm:justify-between">
         <div>
           <p className="text-[13px] text-text-secondary/85">{leftMeta ?? "Draft changes are saved locally."}</p>
           {primaryHint ? <p className="mt-1 text-xs text-text-muted">{primaryHint}</p> : null}
@@ -59,7 +59,6 @@ export function StickyFooterActions({
             )}
           </Button>
         </div>
-      </div>
-    </div>
+    </StickyActionBar>
   );
 }

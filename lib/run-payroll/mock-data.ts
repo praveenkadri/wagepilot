@@ -13,6 +13,28 @@ export const defaultPayPeriod: PayPeriodDraft = {
   payDate: "2026-05-01",
 };
 
+export const payScheduleOptions = ["Semi-monthly", "Bi-weekly", "Monthly", "Off-cycle"] as const;
+
+export const payrollWorkflowSteps = [
+  { label: "Pay period", href: "/run-payroll" },
+  { label: "Pay details", href: "/run-payroll/step-2" },
+  { label: "Review", href: "/run-payroll/review" },
+  { label: "Submitted", href: "/run-payroll/processing" },
+] as const;
+
+export const payrollProcessingChecklist = [
+  "Preparing employee payments",
+  "Generating pay statements",
+  "Recording payroll reporting entries",
+  "Finalizing remittance records",
+];
+
+export const reviewSummaryMeta = {
+  companyName: "Acme Landscaping Inc",
+  periodLabel: "Apr 16, 2026 - Apr 30, 2026",
+  payDateLabel: "May 1, 2026",
+};
+
 export const defaultPayrollEmployees: EmployeePayrollLine[] = [
   {
     id: "ava-thompson",

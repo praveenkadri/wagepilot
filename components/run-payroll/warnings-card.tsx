@@ -1,15 +1,10 @@
 import { CircleAlert, CircleCheck } from "lucide-react";
 import type { PayrollIssue } from "@/lib/run-payroll/types";
 import { StatusBadge } from "@/components/ui/status-badge";
+import { issueSeverityTextTone } from "@/lib/run-payroll/status-mappings";
 
 type WarningsCardProps = {
   warnings: PayrollIssue[];
-};
-
-const severityTone: Record<PayrollIssue["severity"], string> = {
-  informational: "text-text-secondary",
-  warning: "text-[var(--attention-600)]",
-  blocking: "text-[var(--error-600)]",
 };
 
 export function WarningsCard({ warnings }: WarningsCardProps) {
@@ -36,7 +31,7 @@ export function WarningsCard({ warnings }: WarningsCardProps) {
               key={warning.id}
               className="flex items-start gap-2 rounded-[10px] bg-transparent px-2.5 py-1.5 text-sm text-text-secondary transition-colors duration-[160ms] [transition-timing-function:var(--ease-premium)] hover:bg-[var(--surface-subtle)]"
             >
-              <CircleAlert className={`mt-0.5 h-4 w-4 shrink-0 opacity-60 ${severityTone[warning.severity]}`} />
+              <CircleAlert className={`mt-0.5 h-4 w-4 shrink-0 opacity-60 ${issueSeverityTextTone[warning.severity]}`} />
               <span>{warning.message}</span>
             </div>
           ))

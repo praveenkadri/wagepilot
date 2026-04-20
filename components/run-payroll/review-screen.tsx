@@ -4,9 +4,14 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { CheckboxInput } from "@/components/ui/input";
+import { DataTable, TableBody, TableCell, TableHead, TableHeaderCell, TableRow } from "@/components/ui/table";
 import { StatusBadge } from "@/components/ui/status-badge";
+import { PageHeader } from "@/components/ui/page-header";
+import { StickyActionBar } from "@/components/layout/sticky-action-bar";
 import { CalmErrorState } from "@/components/run-payroll/calm-error-state";
 import { ProgressStepper } from "@/components/run-payroll/progress-stepper";
+import { ReviewSummary } from "@/components/run-payroll/review-summary";
 import { defaultPayrollEmployees } from "@/lib/run-payroll/mock-data";
 import {
   computeEmployee,
@@ -74,10 +79,7 @@ export function ReviewScreen({
   if (viewState === "loading") {
     return (
       <div className="animate-[payroll-enter_220ms_var(--ease-premium)]">
-        <header className="page-header">
-          <p className="page-eyebrow">Run payroll</p>
-          <h1 className="page-title">Final review before submission</h1>
-        </header>
+        <PageHeader eyebrow="Run payroll" title="Final review before submission" />
         <div className="mt-8 max-w-[880px]">
           <ProgressStepper currentStep={3} />
         </div>
@@ -95,10 +97,7 @@ export function ReviewScreen({
   if (viewState === "error") {
     return (
       <div className="animate-[payroll-enter_220ms_var(--ease-premium)]">
-        <header className="page-header">
-          <p className="page-eyebrow">Run payroll</p>
-          <h1 className="page-title">Final review before submission</h1>
-        </header>
+        <PageHeader eyebrow="Run payroll" title="Final review before submission" />
         <div className="mt-8 max-w-[880px]">
           <ProgressStepper currentStep={3} />
         </div>
@@ -115,11 +114,11 @@ export function ReviewScreen({
 
   return (
     <div className="animate-[payroll-enter_220ms_var(--ease-premium)]">
-      <header className="page-header">
-        <p className="page-eyebrow">Run payroll</p>
-        <h1 className="page-title">Final review before submission</h1>
-        <p className="page-description">Confirm payroll totals, remittances, and funding details before final submission.</p>
-      </header>
+      <PageHeader
+        eyebrow="Run payroll"
+        title="Final review before submission"
+        description="Confirm payroll totals, remittances, and funding details before final submission."
+      />
 
       <div className="mt-8 max-w-[880px]">
         <ProgressStepper currentStep={3} />
@@ -142,66 +141,11 @@ export function ReviewScreen({
         </Card>
       ) : null}
 
-      <Card className="surface-card mt-6 px-6 pb-6 pt-6 sm:px-7">
-        <h2 className="text-[1.05rem] font-semibold tracking-[-0.018em] text-text-primary">Payroll overview</h2>
-        <dl className="mt-4 grid gap-4 text-sm sm:grid-cols-2 xl:grid-cols-4">
-          <div>
-            <dt className="text-[10px] font-semibold uppercase tracking-[0.11em] text-text-muted/90">Company</dt>
-            <dd className="mt-1.5 text-sm font-medium text-text-primary">Acme Landscaping Inc</dd>
-          </div>
-          <div>
-            <dt className="text-[10px] font-semibold uppercase tracking-[0.11em] text-text-muted/90">Pay period</dt>
-            <dd className="mt-1.5 text-sm font-medium text-text-primary">Apr 16, 2026 - Apr 30, 2026</dd>
-          </div>
-          <div>
-            <dt className="text-[10px] font-semibold uppercase tracking-[0.11em] text-text-muted/90">Pay date</dt>
-            <dd className="mt-1.5 text-sm font-medium text-text-primary">May 1, 2026</dd>
-          </div>
-          <div>
-            <dt className="text-[10px] font-semibold uppercase tracking-[0.11em] text-text-muted/90">Employees</dt>
-            <dd className="mt-1.5 text-sm font-medium text-text-primary">{totals.includedEmployees}</dd>
-          </div>
-          <div>
-            <dt className="text-[10px] font-semibold uppercase tracking-[0.11em] text-text-muted/90">Total gross pay</dt>
-            <dd className="mt-1.5 text-sm font-medium text-text-primary">
-              {formatCurrency(totals.grossPay)}
-            </dd>
-          </div>
-          <div>
-            <dt className="text-[10px] font-semibold uppercase tracking-[0.11em] text-text-muted/90">Total deductions</dt>
-            <dd className="mt-1.5 text-sm font-medium text-text-primary">{formatCurrency(totals.deductions)}</dd>
-          </div>
-          <div>
-            <dt className="text-[10px] font-semibold uppercase tracking-[0.11em] text-text-muted/90">Employer contributions</dt>
-            <dd className="mt-1.5 text-sm font-medium text-text-primary">
-              {formatCurrency(totals.employerContributions)}
-            </dd>
-          </div>
-          <div>
-            <dt className="text-[10px] font-semibold uppercase tracking-[0.11em] text-text-muted/90">Total net payroll</dt>
-            <dd className="mt-1.5 text-lg font-semibold tracking-[-0.02em] text-text-primary">
-              {formatCurrency(totals.netPayroll)}
-            </dd>
-          </div>
-        </dl>
-
-        {excludedEmployees.length > 0 ? (
-          <div className="mt-4 rounded-[12px] border border-[var(--attention-200)] bg-[var(--attention-50)] px-3.5 py-3 text-sm">
-            <p className="font-medium text-text-primary">
-              {excludedEmployees.length} employee{excludedEmployees.length > 1 ? "s are" : " is"} excluded from this payroll.
-            </p>
-            <p className="mt-1 text-text-secondary">Excluded records are saved and can be corrected for a future run.</p>
-          </div>
-        ) : null}
-
-        <div className="mt-3 flex items-center gap-2 text-xs text-text-secondary">
-          <StatusBadge tone={warnings.length ? "attention" : "success"}>
-            {warnings.length
-              ? `${warnings.length} item${warnings.length > 1 ? "s" : ""} need review`
-              : "All calculations verified"}
-          </StatusBadge>
-        </div>
-      </Card>
+      <ReviewSummary
+        totals={totals}
+        warningCount={warnings.length}
+        excludedEmployeesCount={excludedEmployees.length}
+      />
 
       <Card className="surface-card mt-6 px-6 pb-6 pt-6 sm:px-7">
         <h3 className="text-[1.05rem] font-semibold tracking-[-0.018em] text-text-primary">Employee payment review</h3>
@@ -211,39 +155,37 @@ export function ReviewScreen({
         </p>
         {hasPayrollToSubmit ? (
           <div className="mt-5 overflow-x-auto">
-            <table className="data-table text-sm">
-              <thead>
-                <tr>
-                  <th>Employee</th>
-                  <th className="text-right">Gross</th>
-                  <th className="text-right">Deductions</th>
-                  <th className="text-right">Net</th>
-                </tr>
-              </thead>
-              <tbody>
+            <DataTable className="text-sm">
+              <TableHead>
+                <TableRow>
+                  <TableHeaderCell>Employee</TableHeaderCell>
+                  <TableHeaderCell className="text-right">Gross</TableHeaderCell>
+                  <TableHeaderCell className="text-right">Deductions</TableHeaderCell>
+                  <TableHeaderCell className="text-right">Net</TableHeaderCell>
+                </TableRow>
+              </TableHead>
+              <TableBody>
                 {includedEmployees.map((employee) => {
                   const computed = computeEmployee(employee);
                   return (
-                    <tr
-                      key={employee.id}
-                    >
-                      <td className="cell-primary">
+                    <TableRow key={employee.id}>
+                      <TableCell className="cell-primary">
                         {employee.name}
-                      </td>
-                      <td className="cell-number">
+                      </TableCell>
+                      <TableCell className="cell-number">
                         {formatCurrency(computed.grossPay)}
-                      </td>
-                      <td className="cell-number">
+                      </TableCell>
+                      <TableCell className="cell-number">
                         {formatCurrency(computed.deductions)}
-                      </td>
-                      <td className="cell-number text-base font-semibold tracking-[-0.02em]">
+                      </TableCell>
+                      <TableCell className="cell-number text-base font-semibold tracking-[-0.02em]">
                         {formatCurrency(Math.max(computed.netPay, 0))}
-                      </td>
-                    </tr>
+                      </TableCell>
+                    </TableRow>
                   );
                 })}
-              </tbody>
-            </table>
+              </TableBody>
+            </DataTable>
           </div>
         ) : (
           <div className="mt-5 rounded-[12px] border border-[var(--attention-200)] bg-[var(--attention-50)] px-4 py-4 text-sm">
@@ -293,13 +235,12 @@ export function ReviewScreen({
 
       <Card className="surface-subtle mt-6 px-6 py-5 shadow-none">
         <label className="flex items-start gap-3 text-sm text-text-secondary">
-          <input
-            type="checkbox"
+          <CheckboxInput
             checked={confirmed}
             onChange={(event) => {
               setConfirmed(event.target.checked);
             }}
-            className="mt-0.5 h-4 w-4 rounded border-[var(--border-strong)] transition-colors duration-[160ms] [transition-timing-function:var(--ease-premium)]"
+            className="mt-0.5"
           />
           <span>I confirm payroll totals, employee changes, and funding details are correct.</span>
         </label>
@@ -310,8 +251,27 @@ export function ReviewScreen({
         and stored.
       </p>
 
-      <div className="sticky-action-bar mt-6">
-        <div className="sticky-action-bar__inner sm:px-6">
+      <StickyActionBar
+        className="mt-6"
+        innerClassName="sm:px-6"
+        supportingContent={(
+          <>
+            {!confirmed ? (
+              <p className="mt-2 text-xs text-text-muted">Confirm payroll details to continue.</p>
+            ) : null}
+            {!hasPayrollToSubmit ? (
+              <p className="mt-2 text-xs text-text-muted">
+                Payroll is blocked until at least one employee is included.
+              </p>
+            ) : null}
+            {hasBlockingWarnings ? (
+              <p className="mt-2 text-xs text-text-muted">
+                Resolve blocking employee issues before submitting payroll.
+              </p>
+            ) : null}
+          </>
+        )}
+      >
           <div>
             <p className="text-[13px] text-text-secondary/85">Payroll ready - final review complete</p>
             <p className="mt-0.5 text-sm font-medium text-text-primary">
@@ -352,21 +312,7 @@ export function ReviewScreen({
               )}
             </Button>
           </div>
-        </div>
-        {!confirmed ? (
-          <p className="mt-2 text-xs text-text-muted">Confirm payroll details to continue.</p>
-        ) : null}
-        {!hasPayrollToSubmit ? (
-          <p className="mt-2 text-xs text-text-muted">
-            Payroll is blocked until at least one employee is included.
-          </p>
-        ) : null}
-        {hasBlockingWarnings ? (
-          <p className="mt-2 text-xs text-text-muted">
-            Resolve blocking employee issues before submitting payroll.
-          </p>
-        ) : null}
-      </div>
+      </StickyActionBar>
     </div>
   );
 }

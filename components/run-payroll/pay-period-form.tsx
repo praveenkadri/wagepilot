@@ -4,8 +4,10 @@ import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { Input, Select } from "@/components/ui/input";
 import { ProgressStepper } from "@/components/run-payroll/progress-stepper";
-import { companyOptions, defaultPayPeriod } from "@/lib/run-payroll/mock-data";
+import { StickyActionBar } from "@/components/layout/sticky-action-bar";
+import { companyOptions, defaultPayPeriod, payScheduleOptions } from "@/lib/run-payroll/mock-data";
 import type { PayPeriodDraft, PaySchedule } from "@/lib/run-payroll/types";
 
 type PayPeriodFormScenario = "default" | "no-employees" | "none-ready" | "no-company" | "first-run";
@@ -17,9 +19,7 @@ type PayPeriodFormProps = {
 };
 
 const fieldClass =
-  "input-field mt-1";
-
-const schedules: PaySchedule[] = ["Semi-monthly", "Bi-weekly", "Monthly", "Off-cycle"];
+  "mt-1";
 
 type ValidationErrors = {
   companyId?: string;
@@ -178,10 +178,10 @@ export function PayPeriodForm({
           <div className="grid gap-4 sm:grid-cols-2">
             <label className="text-sm text-text-secondary sm:col-span-2">
               Company
-              <select
+              <Select
                 value={draft.companyId}
                 onChange={(event) => update("companyId", event.target.value)}
-                className={`${fieldClass} select-field`}
+                className={fieldClass}
               >
                 <option value="">Select company</option>
                 {companyOptions.map((company) => (
@@ -189,28 +189,28 @@ export function PayPeriodForm({
                     {company.name}
                   </option>
                 ))}
-              </select>
+              </Select>
               {errors.companyId ? <span className="mt-1 block field-error">{errors.companyId}</span> : null}
             </label>
 
             <label className="text-sm text-text-secondary sm:col-span-2">
               Pay schedule
-              <select
+              <Select
                 value={draft.paySchedule}
                 onChange={(event) => update("paySchedule", event.target.value as PaySchedule)}
-                className={`${fieldClass} select-field`}
+                className={fieldClass}
               >
-                {schedules.map((schedule) => (
+                {payScheduleOptions.map((schedule) => (
                   <option key={schedule} value={schedule}>
                     {schedule}
                   </option>
                 ))}
-              </select>
+              </Select>
             </label>
 
             <label className="text-sm text-text-secondary">
               Pay period start
-              <input
+              <Input
                 className={fieldClass}
                 type="date"
                 value={draft.periodStart}
@@ -220,7 +220,7 @@ export function PayPeriodForm({
 
             <label className="text-sm text-text-secondary">
               Pay period end
-              <input
+              <Input
                 className={fieldClass}
                 type="date"
                 value={draft.periodEnd}
@@ -232,7 +232,7 @@ export function PayPeriodForm({
 
             <label className="text-sm text-text-secondary sm:col-span-2">
               Pay date
-              <input
+              <Input
                 className={fieldClass}
                 type="date"
                 value={draft.payDate}
@@ -285,8 +285,7 @@ export function PayPeriodForm({
         </Card>
       </section>
 
-      <div className="sticky-action-bar">
-        <div className="sticky-action-bar__inner sm:px-6">
+      <StickyActionBar innerClassName="sm:px-6">
           <p className="text-[13px] text-text-secondary/85">Draft saved • You can return later</p>
           <div className="flex items-center gap-2">
             <Button variant="ghost" size="sm" onClick={() => router.push("/")}>
@@ -304,8 +303,7 @@ export function PayPeriodForm({
               {isContinuing ? "Processing..." : "Continue"}
             </Button>
           </div>
-        </div>
-      </div>
+      </StickyActionBar>
     </div>
   );
 }
