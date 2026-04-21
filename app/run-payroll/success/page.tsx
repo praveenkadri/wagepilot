@@ -3,6 +3,7 @@ import { CircleAlert } from "lucide-react";
 import { AppShell } from "@/components/layout/app-shell";
 import { Card } from "@/components/ui/card";
 import { buttonVariants } from "@/components/ui/button";
+import { PageHeader } from "@/components/ui/page-header";
 import { StatusBadge } from "@/components/ui/status-badge";
 import {
   type NextStepItem,
@@ -154,40 +155,25 @@ export default function PayrollSuccessPage({ searchParams }: PayrollSuccessPageP
   return (
     <AppShell>
       <div className="page-shell gap-6">
-        <header className="space-y-2">
-          <div className="flex flex-wrap items-center gap-2 text-xs font-medium tracking-[0.08em] text-text-muted/90">
-            <span className="uppercase">Run Payroll / Record</span>
-            <span aria-hidden="true">•</span>
-            <span>{payrollRun.periodLabel}</span>
+        <PageHeader
+          eyebrow="Run payroll / record"
+          title="Payroll processed"
+          description={`${payrollRun.companyName} • ${normalizedPeriodLabel} • Confirmation ID ${payrollRun.confirmationId}`}
+          actions={(
             <StatusBadge tone="success">
               Processed
             </StatusBadge>
-          </div>
-        </header>
+          )}
+        />
 
         <Card className="surface-card animate-[payroll-enter_220ms_var(--ease-premium)] p-6 sm:p-8">
           <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_240px]">
             <div>
-              <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-text-muted/90">Payroll</p>
-                <div className="mt-1 flex flex-wrap items-center gap-2">
-                  <h1 className="text-[2.05rem] font-semibold tracking-[-0.03em] text-text-primary sm:text-[2.35rem]">
-                    Payroll run — {normalizedPeriodLabel}
-                  </h1>
-                  <StatusBadge tone="success">
-                    Processed
-                  </StatusBadge>
-                </div>
-                <p className="mt-1 text-[11px] text-text-secondary/85">Confirmation ID {payrollRun.confirmationId}</p>
-              </div>
-
-              <p className="mt-3 max-w-[740px] text-sm leading-6 text-text-secondary">
-                {payrollRun.companyName}
+              <p className="max-w-[740px] text-sm leading-6 text-text-secondary">
+                Your payroll run has been recorded successfully.
               </p>
 
-              <h2 className="mt-5 text-base font-medium tracking-[-0.01em] text-text-primary">Summary</h2>
-
-              <dl className="mt-2 grid max-w-[760px] gap-x-8 gap-y-3 text-sm sm:grid-cols-2">
+              <dl className="mt-4 grid max-w-[760px] gap-x-8 gap-y-3 text-sm sm:grid-cols-2">
                 {heroMeta.map((item) => (
                   <div key={item.label} className="grid grid-cols-[170px_minmax(0,1fr)] items-baseline gap-3">
                     <dt className="text-[11px] tracking-[0.02em] text-text-muted">{item.label}</dt>
@@ -213,9 +199,9 @@ export default function PayrollSuccessPage({ searchParams }: PayrollSuccessPageP
               ) : null}
             </div>
 
-            <div className="flex flex-col self-start lg:mt-[7.5rem]">
+            <div className="flex flex-col self-start lg:mt-28">
               <div className="space-y-2">
-                <Link href="/payroll" className={cn(buttonVariants({ size: "md" }))}>
+                <Link href="/payroll" className={cn(buttonVariants({ variant: "primary", size: "md" }))}>
                   View payroll summary
                 </Link>
                 <Link href="/documents" className={cn(buttonVariants({ variant: "secondary", size: "md" }))}>
@@ -223,10 +209,10 @@ export default function PayrollSuccessPage({ searchParams }: PayrollSuccessPageP
                 </Link>
               </div>
 
-              <div className="mt-3 space-y-1.5 border-t border-[var(--border)] pt-3">
+              <div className="mt-4 space-y-1.5 pt-1">
                 <Link
                   href="/payroll"
-                  className="group inline-flex items-center gap-1.5 text-sm font-medium text-text-primary/90 transition-colors duration-150 hover:text-[var(--bronze-600)]"
+                  className="group inline-flex items-center gap-1.5 text-sm font-medium text-text-primary/90 transition-colors duration-[var(--motion-fast)] hover:text-[var(--bronze-600)]"
                 >
                   <span>Back to payroll history</span>
                 </Link>

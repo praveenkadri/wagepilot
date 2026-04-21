@@ -34,7 +34,7 @@ export default function PayrollProcessingPage() {
 
           <ul className="mx-auto mt-6 max-w-[480px] space-y-2 text-left text-sm text-text-secondary">
             {payrollProcessingChecklist.map((item) => (
-              <li key={item} className="rounded-[12px] border border-[var(--border)] bg-[var(--surface-subtle)] px-3 py-2">
+              <li key={item} className="rounded-[12px] border border-[var(--border-subtle)] bg-[var(--surface-subtle)] px-3 py-2">
                 {item}
               </li>
             ))}

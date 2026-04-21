@@ -3,8 +3,8 @@ import { cn } from "@/lib/utils";
 
 export function ComplianceCard() {
   return (
-    <div className="surface-card border-[var(--border)] p-4 shadow-none transition-[background-color,border-color,box-shadow,transform] duration-150 [transition-timing-function:var(--ease-premium)] hover:-translate-y-px hover:border-[var(--border-strong)] hover:bg-[var(--surface-subtle)] hover:shadow-[var(--shadow-soft)]">
-      <div className="inline-flex rounded-full bg-[var(--surface-subtle)] px-2 py-0.5 text-[11px] font-medium uppercase tracking-[0.12em] text-text-muted">
+    <div className="surface-card border-[var(--border)] p-4 shadow-none transition-[background-color,transform] duration-[var(--motion-fast)] [transition-timing-function:var(--ease-premium)] hover:-translate-y-px hover:bg-[var(--surface-subtle)]">
+      <div className="inline-flex rounded-full border border-[var(--border-subtle)] bg-[var(--surface-subtle)] px-2 py-0.5 text-[11px] font-medium uppercase tracking-[0.12em] text-text-muted">
         Review
       </div>
 
@@ -18,12 +18,12 @@ export function ComplianceCard() {
       </p>
 
       <div className="mt-5 space-y-4">
-        <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2 transition-[background-color,border-color] duration-150 hover:border-[var(--border-strong)] hover:bg-[var(--surface-subtle)]">
+        <div className="rounded-[12px] border border-[var(--border)] bg-[var(--surface)] px-3 py-2 transition-[background-color] duration-[var(--motion-fast)] hover:bg-[var(--surface-subtle)]">
           <div className="text-sm font-medium text-text-primary">Missing TD1 details</div>
           <div className="mt-1 text-xs text-text-muted">2 employees require updated tax forms</div>
         </div>
 
-        <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2 transition-[background-color,border-color] duration-150 hover:border-[var(--border-strong)] hover:bg-[var(--surface-subtle)]">
+        <div className="rounded-[12px] border border-[var(--border)] bg-[var(--surface)] px-3 py-2 transition-[background-color] duration-[var(--motion-fast)] hover:bg-[var(--surface-subtle)]">
           <div className="text-sm font-medium text-text-primary">Hours variance detected</div>
           <div className="mt-1 text-xs text-text-muted">Maya Patel exceeds typical period hours by 9%</div>
         </div>

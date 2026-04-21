@@ -24,7 +24,7 @@ export function EmployeesCard() {
           {employees.map((employee) => (
             <div
               key={employee.name}
-              className="flex items-start justify-between gap-4 rounded-[12px] border border-[var(--border)] bg-[var(--surface-subtle)] p-3"
+              className="flex items-start justify-between gap-4 rounded-[12px] border border-[var(--border-subtle)] bg-[var(--surface-subtle)] p-3"
             >
               <div className="min-w-0">
                 <div className="truncate text-sm font-medium text-text-primary">

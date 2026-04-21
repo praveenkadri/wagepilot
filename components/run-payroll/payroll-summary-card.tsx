@@ -7,8 +7,8 @@ type PayrollSummaryCardProps = {
 
 export function PayrollSummaryCard({ totals }: PayrollSummaryCardProps) {
   return (
-    <div className="surface-card p-5">
-      <div className="inline-flex rounded-full bg-[var(--attention-50)] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-[var(--bronze-600)]">
+    <div className="surface-card p-4">
+      <div className="inline-flex rounded-full border border-[var(--border-subtle)] bg-[var(--surface-subtle)] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-text-secondary">
         Payroll summary
       </div>
 

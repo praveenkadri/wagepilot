@@ -6,7 +6,7 @@ type ExpandedEmployeeEditorProps = {
 };
 
 const inputClass =
-  "mt-1 h-8 w-full rounded-md border border-transparent bg-[var(--surface)] px-2.5 text-sm text-text-primary outline-none transition-[border-color,box-shadow] duration-150 focus:border-[var(--bronze-300)] focus:shadow-[var(--focus-ring-soft)]";
+  "mt-1 h-8 w-full rounded-md border border-transparent bg-[var(--surface)] px-2.5 text-sm text-text-primary outline-none transition-[border-color,box-shadow] duration-[var(--motion-fast)] focus:border-[var(--bronze-300)] focus:shadow-[var(--focus-ring-soft)]";
 
 export function ExpandedEmployeeEditor({ employee, onChange }: ExpandedEmployeeEditorProps) {
   return (
@@ -93,7 +93,7 @@ export function ExpandedEmployeeEditor({ employee, onChange }: ExpandedEmployeeE
         <label className="text-xs text-text-secondary xl:col-span-2">
           Notes
           <textarea
-            className="mt-1 min-h-8 w-full rounded-md border border-transparent bg-[var(--surface)] px-2.5 py-1.5 text-sm text-text-primary outline-none transition-[border-color,box-shadow] duration-150 focus:border-[var(--bronze-300)] focus:shadow-[var(--focus-ring-soft)]"
+            className="mt-1 min-h-8 w-full rounded-md border border-transparent bg-[var(--surface)] px-2.5 py-1.5 text-sm text-text-primary outline-none transition-[border-color,box-shadow] duration-[var(--motion-fast)] focus:border-[var(--bronze-300)] focus:shadow-[var(--focus-ring-soft)]"
             value={employee.notes}
             onChange={(event) => onChange("notes", event.target.value)}
             placeholder="Optional payroll note"

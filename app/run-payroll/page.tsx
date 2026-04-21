@@ -14,7 +14,7 @@ export default function RunPayrollStepOnePage({ searchParams }: RunPayrollStepOn
 
   return (
     <AppShell>
-      <div className="page-shell gap-0">
+      <div className="page-shell gap-6">
         <PayPeriodForm
           scenario={scenario}
           existingPeriodWarning={searchParams?.duplicate === "1"}

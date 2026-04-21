@@ -158,7 +158,7 @@ export function EmployeeEditPanel({
       />
 
       <aside
-        className="fixed inset-y-0 right-0 z-50 w-[520px] max-w-full border-l border-[var(--border)] bg-[var(--surface)] shadow-[var(--shadow-hero)] animate-[slide-in-from-right_190ms_ease-out]"
+        className="fixed inset-y-0 right-0 z-50 w-[520px] max-w-full border-l border-[var(--border)] bg-[var(--surface)] shadow-[var(--shadow-medium)] animate-[slide-in-from-right_190ms_var(--ease-premium)]"
         role="dialog"
         aria-modal="true"
       >
@@ -191,7 +191,7 @@ export function EmployeeEditPanel({
               </button>
             </div>
 
-            <div className="mt-6 rounded-[12px] border border-[var(--border)] bg-[var(--surface-subtle)] px-4 py-3.5">
+            <div className="mt-6 rounded-[12px] border border-[var(--border-subtle)] bg-[var(--surface-subtle)] px-4 py-3.5">
               <div className="flex items-center justify-between text-[11px] text-text-secondary">
                 <span>Status</span>
                 <span>{draft.excluded ? "Excluded" : warnings.length > 0 ? "Needs review" : "Ready"}</span>
@@ -326,7 +326,7 @@ export function EmployeeEditPanel({
             ) : null}
           </div>
 
-          <footer className="sticky bottom-0 border-t border-[var(--border)] bg-[var(--surface)] px-6 py-3.5 backdrop-blur-lg">
+          <footer className="sticky bottom-0 border-t border-[var(--border)] bg-[var(--surface-backdrop-strong)] px-6 py-3.5">
             <div className="mb-2.5 flex items-center justify-between">
               <span className="text-[11px] text-text-secondary">Gross preview</span>
               <span className="text-base font-semibold text-text-primary">

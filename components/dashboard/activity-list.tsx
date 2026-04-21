@@ -18,7 +18,7 @@ const activity = [
 
 export function ActivityList() {
   return (
-    <div className="surface-card p-6 transition-[background-color,border-color,box-shadow] duration-150 [transition-timing-function:var(--ease-premium)] hover:border-[var(--border-strong)] hover:bg-[var(--surface-subtle)]">
+    <div className="surface-card p-6 transition-[background-color] duration-[var(--motion-fast)] [transition-timing-function:var(--ease-premium)] hover:bg-[var(--surface-subtle)]">
       <div className="flex items-center justify-between gap-3">
         <div>
           <h3 className="text-lg font-semibold tracking-[-0.02em] text-text-primary">
@@ -34,7 +34,7 @@ export function ActivityList() {
         {activity.map((item) => (
           <div
             key={item.title}
-            className="-mx-2 flex gap-4 rounded-xl px-2 py-1 transition-[background-color,transform] duration-150 [transition-timing-function:var(--ease-premium)] hover:-translate-y-px hover:bg-[var(--surface-subtle)]"
+            className="-mx-2 flex gap-4 rounded-xl px-2 py-1 transition-[background-color,transform] duration-[var(--motion-fast)] [transition-timing-function:var(--ease-premium)] hover:-translate-y-px hover:bg-[var(--surface-subtle)]"
           >
             <div className="mt-1 h-2.5 w-2.5 shrink-0 rounded-full bg-[var(--bronze-500)]" />
             <div className="min-w-0">

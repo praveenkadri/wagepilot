@@ -1,3 +1,4 @@
+import { CircleAlert } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { CheckboxInput } from "@/components/ui/input";
 import { StatusBadge } from "@/components/ui/status-badge";
@@ -39,6 +40,8 @@ function getStatus(employee: EmployeePayrollLine): {
 export function EmployeePayRow({ employee, onEdit, onToggleIncluded }: EmployeePayRowProps) {
   const computed = computeEmployee(employee);
   const status = getStatus(employee);
+  const hasBlockingIssue = computed.issues.some((issue) => issue.severity === "blocking");
+  const hasWarningIssue = !hasBlockingIssue && computed.issues.some((issue) => issue.severity === "warning");
   const primaryIssue =
     computed.issues.find((issue) => issue.severity === "blocking")
     ?? computed.issues.find((issue) => issue.severity === "warning")
@@ -47,30 +50,45 @@ export function EmployeePayRow({ employee, onEdit, onToggleIncluded }: EmployeeP
 
   return (
     <tr
-      onClick={onEdit}
-      onKeyDown={(event) => {
-        if (event.key === "Enter" || event.key === " ") {
-          event.preventDefault();
-          onEdit();
-        }
-      }}
-      role="button"
-      tabIndex={0}
-      aria-label={`Open ${employee.name} details`}
       className={cn(
-        "group min-h-[88px] cursor-pointer border-b border-[var(--border)] bg-[var(--surface)] transition-colors duration-[160ms] [transition-timing-function:var(--ease-premium)] hover:bg-[var(--surface-subtle)] focus-within:outline-none",
+        "group min-h-[88px] border-b border-[var(--border)] bg-[var(--surface)] transition-colors duration-[var(--motion-fast)] [transition-timing-function:var(--ease-premium)] hover:bg-[var(--surface-subtle)]",
         employee.excluded && "opacity-65"
       )}
     >
       <td className="px-5 py-4">
-        <div className="text-[15px] font-medium text-text-primary">{employee.name}</div>
-        <div className="mt-1 text-xs text-text-secondary">{employee.title}</div>
-        {employee.excluded && exclusionReason ? (
-          <div className="mt-1 text-xs text-text-muted">{exclusionReason}</div>
-        ) : null}
-        {!employee.excluded && primaryIssue ? (
-          <div className="mt-1 text-xs text-text-muted">{primaryIssue.message}</div>
-        ) : null}
+        <div className="flex items-start gap-3">
+          {hasBlockingIssue ? (
+            <span aria-hidden="true" className="mt-1.5 h-6 w-1 rounded-full bg-[var(--error-200)]" />
+          ) : null}
+          <div className="min-w-0">
+            <button
+              type="button"
+              onClick={onEdit}
+              className="text-left text-[15px] font-medium text-text-primary transition-colors duration-[var(--motion-fast)] [transition-timing-function:var(--ease-premium)] hover:text-[var(--bronze-600)]"
+              aria-label={`Open ${employee.name} details`}
+            >
+              {employee.name}
+            </button>
+            <div className="mt-1 text-xs text-text-secondary">{employee.title}</div>
+            {employee.excluded && exclusionReason ? (
+              <div className="mt-1 text-xs text-text-muted">{exclusionReason}</div>
+            ) : null}
+            {!employee.excluded && primaryIssue ? (
+              <div className="mt-1 inline-flex items-start gap-1.5 text-xs text-text-muted">
+                {(hasBlockingIssue || hasWarningIssue) ? (
+                  <CircleAlert
+                    aria-hidden="true"
+                    className={cn(
+                      "mt-px h-3.5 w-3.5 shrink-0",
+                      hasBlockingIssue ? "text-[var(--error-600)]" : "text-text-secondary"
+                    )}
+                  />
+                ) : null}
+                <span>{primaryIssue.message}</span>
+              </div>
+            ) : null}
+          </div>
+        </div>
       </td>
 
       <td className="px-5 py-4 text-sm text-text-secondary">{employee.payType}</td>
@@ -81,23 +99,20 @@ export function EmployeePayRow({ employee, onEdit, onToggleIncluded }: EmployeeP
         </StatusBadge>
       </td>
 
-      <td className="px-5 py-4 text-sm font-semibold text-text-primary">
+      <td className="px-5 py-4 text-right text-sm font-semibold tabular-nums text-text-primary">
         {formatCurrency(Math.max(computed.grossPay, 0))}
       </td>
 
       <td className="px-5 py-4">
-        <label
-          className="inline-flex items-center gap-2 text-[11px] text-text-secondary"
-          onClick={(event) => event.stopPropagation()}
-        >
+        <label className="inline-flex w-full items-center justify-end" onClick={(event) => event.stopPropagation()}>
           <CheckboxInput
             checked={!employee.excluded}
             onChange={(event) => onToggleIncluded(event.target.checked)}
             onClick={(event) => event.stopPropagation()}
-            className="duration-150 ease-out"
+            className="duration-[var(--motion-fast)]"
             aria-label={`Include ${employee.name} in payroll`}
           />
-          Include
+          <span className="sr-only">Include</span>
         </label>
       </td>
     </tr>

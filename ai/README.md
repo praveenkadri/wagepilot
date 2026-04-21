@@ -31,9 +31,10 @@ When files overlap, use this order:
 - Neutrals should carry most of the interface.
 
 ### 2. Layout widths
-- **Marketing pages:** content max-width 1200px inside a 1440px desktop frame.
-- **App shell:** desktop design target 1440px frame with sidebar + fluid main content.
-- `1200px` is the content container target, not the overall screen width.
+- App shell uses a fixed floating rail and a fluid workspace.
+- Do not apply centered marketing-style max-width logic to the dashboard/app shell.
+- Main content should start closer to the rail and feel like a native app workspace.
+- Greeting, alerts, graph, and tables should align to the same left content line.
 
 ### 3. Payroll flow
 Canonical payroll flow is:
@@ -53,7 +54,8 @@ Notes:
 
 ### 5. Multi-company safety
 - Every business entity and query must be scoped by `companyId`.
-- Active company context must always be visible in the app.
+- Active company context must always be visible in company-scoped workflows.
+- Dashboard overview is a multi-company exception and should not force a company selector into the header.
 - Never mix company data in UI, state, or API responses.
 
 ## File roles

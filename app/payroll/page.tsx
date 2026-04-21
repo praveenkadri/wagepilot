@@ -255,7 +255,7 @@ export default function PayrollHistoryPage({ searchParams }: PayrollHistoryPageP
                       <td className="text-right">
                         <Link
                           href={`/run-payroll/success?scenario=standard&confirmationId=${encodeURIComponent(run.confirmationId)}&company=${encodeURIComponent(run.company)}&period=${encodeURIComponent(run.period)}&payDate=${encodeURIComponent(run.paymentDateLabel)}&netPay=${encodeURIComponent(run.totalNetPay)}&employees=${run.employees}`}
-                          className="inline-flex items-center gap-1 text-sm font-medium text-text-secondary transition-colors duration-[160ms] hover:text-text-primary"
+                          className="inline-flex items-center gap-1 text-sm font-medium text-text-secondary transition-colors duration-[var(--motion-fast)] hover:text-text-primary"
                         >
                           View
                           <ChevronRight className="h-4 w-4" />
@@ -272,7 +272,7 @@ export default function PayrollHistoryPage({ searchParams }: PayrollHistoryPageP
                 <Link
                   key={run.runId}
                   href={`/run-payroll/success?scenario=standard&confirmationId=${encodeURIComponent(run.confirmationId)}&company=${encodeURIComponent(run.company)}&period=${encodeURIComponent(run.period)}&payDate=${encodeURIComponent(run.paymentDateLabel)}&netPay=${encodeURIComponent(run.totalNetPay)}&employees=${run.employees}`}
-                  className="rounded-[14px] border border-[var(--border)] bg-[var(--surface)] p-4 transition-colors duration-[160ms] hover:bg-[var(--surface-subtle)]"
+                  className="rounded-[14px] border border-[var(--border)] bg-[var(--surface)] p-4 transition-colors duration-[var(--motion-fast)] hover:bg-[var(--surface-subtle)]"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div>

@@ -172,7 +172,7 @@ export function StepTwoEmployeeTable() {
               return (
                 <Fragment key={row.id}>
                   <tr
-                    className="group bg-[var(--surface)] transition-colors duration-[160ms] [transition-timing-function:var(--ease-premium)] hover:bg-[var(--surface-subtle)]"
+                    className="group bg-[var(--surface)] transition-colors duration-[var(--motion-fast)] [transition-timing-function:var(--ease-premium)] hover:bg-[var(--surface-subtle)]"
                   >
                     <td className="px-4 py-4">
                       <button
@@ -184,11 +184,11 @@ export function StepTwoEmployeeTable() {
                         }
                         aria-expanded={isExpanded}
                         aria-controls={`employee-row-${row.id}`}
-                        className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-text-secondary transition-[color,border-color,transform,background-color] duration-150 [transition-timing-function:var(--ease-premium)] hover:-translate-y-px hover:border-[var(--border)] hover:bg-[var(--surface-subtle)] hover:text-text-primary"
+                        className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-text-secondary transition-[color,border-color,transform,background-color] duration-[var(--motion-fast)] [transition-timing-function:var(--ease-premium)] hover:-translate-y-px hover:border-[var(--border)] hover:bg-[var(--surface-subtle)] hover:text-text-primary"
                       >
                         <ChevronDown
                           className={cn(
-                            "h-4 w-4 transition-transform duration-150",
+                            "h-4 w-4 transition-transform duration-[var(--motion-fast)]",
                             isExpanded && "rotate-180"
                           )}
                         />
@@ -222,9 +222,9 @@ export function StepTwoEmployeeTable() {
 
                   {isExpanded ? (
                     <tr id={`employee-row-${row.id}`}>
-                      <td colSpan={8} className="border-b border-[var(--border)] bg-[var(--surface-subtle)] px-5 py-5">
-                        <div className="grid gap-4 md:grid-cols-3">
-                          <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4">
+                    <td colSpan={8} className="border-b border-[var(--border-subtle)] bg-[var(--surface)] px-5 py-5">
+                      <div className="grid gap-4 md:grid-cols-3">
+                          <div className="rounded-[16px] border border-[var(--border-subtle)] bg-[var(--surface-subtle)] p-4">
                             <div className="text-xs font-semibold uppercase tracking-[0.1em] text-text-muted">
                               Earnings
                             </div>
@@ -250,7 +250,7 @@ export function StepTwoEmployeeTable() {
                             </div>
                           </div>
 
-                          <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4">
+                          <div className="rounded-[16px] border border-[var(--border-subtle)] bg-[var(--surface-subtle)] p-4">
                             <div className="text-xs font-semibold uppercase tracking-[0.1em] text-text-muted">
                               Deductions
                             </div>
@@ -276,7 +276,7 @@ export function StepTwoEmployeeTable() {
                             </div>
                           </div>
 
-                          <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4">
+                          <div className="rounded-[16px] border border-[var(--border-subtle)] bg-[var(--surface-subtle)] p-4">
                             <div className="text-xs font-semibold uppercase tracking-[0.1em] text-text-muted">
                               Payout
                             </div>
@@ -311,7 +311,7 @@ export function StepTwoEmployeeTable() {
           const isExpanded = expandedRowId === row.id;
 
           return (
-            <div key={row.id} className="rounded-2xl border border-[var(--border)] bg-[var(--surface)]">
+            <div key={row.id} className="rounded-[16px] border border-[var(--border)] bg-[var(--surface)]">
               <button
                 type="button"
                 onClick={() =>
@@ -333,7 +333,7 @@ export function StepTwoEmployeeTable() {
 
                   <ChevronDown
                     className={cn(
-                      "h-4 w-4 text-text-secondary transition-transform duration-150",
+                      "h-4 w-4 text-text-secondary transition-transform duration-[var(--motion-fast)]",
                       isExpanded && "rotate-180"
                     )}
                   />
@@ -341,27 +341,27 @@ export function StepTwoEmployeeTable() {
               </button>
 
               {isExpanded ? (
-                <div className="border-t border-[var(--border)] bg-[var(--surface-subtle)] p-4">
+                <div className="border-t border-[var(--border-subtle)] bg-[var(--surface-subtle)] p-4">
                   <div className="grid grid-cols-2 gap-3">
-                    <div className="rounded-xl bg-[var(--surface)] p-3">
+                    <div className="rounded-[12px] border border-[var(--border-subtle)] bg-[var(--surface)] p-3">
                       <div className="text-xs text-text-muted">Earnings</div>
                       <div className="mt-1 text-sm font-medium text-text-primary">
                         {row.earnings}
                       </div>
                     </div>
-                    <div className="rounded-xl bg-[var(--surface)] p-3">
+                    <div className="rounded-[12px] border border-[var(--border-subtle)] bg-[var(--surface)] p-3">
                       <div className="text-xs text-text-muted">Deductions</div>
                       <div className="mt-1 text-sm font-medium text-text-primary">
                         {row.deductions}
                       </div>
                     </div>
-                    <div className="rounded-xl bg-[var(--surface)] p-3">
+                    <div className="rounded-[12px] border border-[var(--border-subtle)] bg-[var(--surface)] p-3">
                       <div className="text-xs text-text-muted">Net pay</div>
                       <div className="mt-1 text-sm font-medium text-text-primary">
                         {row.netPay}
                       </div>
                     </div>
-                    <div className="rounded-xl bg-[var(--surface)] p-3">
+                    <div className="rounded-[12px] border border-[var(--border-subtle)] bg-[var(--surface)] p-3">
                       <div className="text-xs text-text-muted">Pay date</div>
                       <div className="mt-1 text-sm font-medium text-text-primary">
                         {row.details.payDate}

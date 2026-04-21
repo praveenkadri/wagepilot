@@ -8,8 +8,18 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Wagepilot",
+  title: "Nuvra",
   description: "Payroll, employee records, and documents for modern small businesses.",
+  openGraph: {
+    title: "Nuvra",
+    description: "Payroll, employee records, and documents for modern small businesses.",
+    siteName: "Nuvra",
+  },
+  icons: {
+    icon: "/assets/nuvra-icon.svg",
+    shortcut: "/assets/nuvra-icon.svg",
+    apple: "/assets/nuvra-icon.svg",
+  },
 };
 
 export default function RootLayout({

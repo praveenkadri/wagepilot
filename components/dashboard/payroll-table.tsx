@@ -1,6 +1,6 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { StatusBadge } from "@/components/ui/status-badge";
 
 const rows = [
@@ -39,18 +39,13 @@ const rows = [
 ];
 
 export function PayrollTable() {
-  const router = useRouter();
   const reviewCount = rows.filter((row) => row.status === "Review").length;
-
-  const goToReview = () => {
-    router.push("/run-payroll/review");
-  };
 
   return (
     <section className="data-table-shell">
-      <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[var(--border)] px-5 py-4 sm:px-6">
+      <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[var(--border)] px-6 py-4">
         <div>
-          <h2 className="text-[18px] font-semibold tracking-[-0.02em] text-text-primary">Current payroll review</h2>
+          <h2 className="text-[20px] font-semibold tracking-[-0.02em] text-text-primary">Current payroll review</h2>
           <p className="mt-1 text-sm text-text-secondary">
             {reviewCount} employees require review before submission.
           </p>
@@ -65,24 +60,13 @@ export function PayrollTable() {
           <table className="data-table">
             <thead>
               <tr>
-                <th className="sticky left-0 z-[1] bg-[var(--surface-subtle)]">
-                  Employee
-                </th>
-                <th>
-                  Type
-                </th>
-                <th>
-                  Hours
-                </th>
-                <th className="text-right">
-                  Gross pay
-                </th>
-                <th>
-                  Status
-                </th>
-                <th>
-                  Issue
-                </th>
+                <th className="sticky left-0 z-[1] bg-[var(--surface-subtle)]">Employee</th>
+                <th>Type</th>
+                <th className="text-right">Hours</th>
+                <th className="text-right">Gross pay</th>
+                <th>Status</th>
+                <th>Issue</th>
+                <th className="text-right">Action</th>
               </tr>
             </thead>
 
@@ -90,29 +74,41 @@ export function PayrollTable() {
               {rows.map((row) => (
                 <tr
                   key={row.name}
-                  role="link"
-                  tabIndex={0}
-                  onClick={goToReview}
-                  onKeyDown={(event) => {
-                    if (event.key === "Enter" || event.key === " ") {
-                      event.preventDefault();
-                      goToReview();
-                    }
-                  }}
-                  className={`group/table-row cursor-pointer focus-visible:outline-none ${row.status === "Review" ? "bg-[var(--attention-50)]" : ""}`}
+                  className="group/table-row transition-[background-color] duration-[var(--motion-fast)] [transition-timing-function:var(--ease-premium)]"
                 >
                   <td className="sticky left-0 z-[1] bg-inherit cell-primary">
-                    <div className="font-medium text-text-primary">{row.name}</div>
+                    <Link
+                      href="/run-payroll/review"
+                      className="inline-flex rounded-[8px] font-medium text-text-primary ui-transition hover:text-[var(--bronze-600)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--bronze-300)]"
+                    >
+                      {row.name}
+                    </Link>
                   </td>
                   <td>{row.type}</td>
-                  <td>{row.hours}</td>
+                  <td className="cell-number">{row.hours}</td>
                   <td className="cell-number">{row.gross}</td>
                   <td>
                     <StatusBadge tone={row.status === "Ready" ? "success" : "attention"}>
                       {row.status}
                     </StatusBadge>
                   </td>
-                  <td className="text-sm text-text-primary">{row.issue || "—"}</td>
+                  <td>
+                    {row.issue ? (
+                      <StatusBadge tone="attention" size="sm">
+                        {row.issue}
+                      </StatusBadge>
+                    ) : (
+                      <span className="text-sm text-text-muted">—</span>
+                    )}
+                  </td>
+                  <td className="text-right">
+                    <Link
+                      href="/run-payroll/review"
+                      className="inline-flex rounded-[8px] px-2 py-1 text-sm text-text-secondary ui-transition hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--bronze-300)]"
+                    >
+                      Review
+                    </Link>
+                  </td>
                 </tr>
               ))}
             </tbody>
@@ -122,22 +118,10 @@ export function PayrollTable() {
 
       <div className="grid gap-3 p-4 md:hidden">
         {rows.map((row) => (
-          <div
+          <Link
             key={row.name}
-            role="link"
-            tabIndex={0}
-            onClick={goToReview}
-            onKeyDown={(event) => {
-              if (event.key === "Enter" || event.key === " ") {
-                event.preventDefault();
-                goToReview();
-              }
-            }}
-            className={`rounded-[14px] border p-4 transition-[background-color,border-color] duration-[160ms] [transition-timing-function:var(--ease-premium)] ${
-              row.status === "Review"
-                ? "cursor-pointer border-[var(--attention-200)] bg-[var(--attention-50)]"
-                : "cursor-pointer border-[var(--border)] bg-[var(--surface)]"
-            }`}
+            href="/run-payroll/review"
+            className="rounded-[14px] border border-[var(--border)] bg-[var(--surface)] p-4 ui-transition hover:bg-[var(--surface-subtle)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--bronze-300)]"
           >
             <div className="flex items-start justify-between gap-3">
               <div>
@@ -151,22 +135,22 @@ export function PayrollTable() {
             </div>
 
             <div className="mt-4 grid grid-cols-2 gap-3 text-sm">
-              <div className="rounded-[12px] bg-[var(--surface-subtle)] p-3">
+              <div className="rounded-[12px] border border-[var(--border-subtle)] bg-[var(--surface-subtle)] p-3">
                 <div className="text-xs text-text-muted">Hours</div>
                 <div className="mt-1 font-medium text-text-primary">{row.hours}</div>
               </div>
-              <div className="rounded-[12px] bg-[var(--surface-subtle)] p-3">
+              <div className="rounded-[12px] border border-[var(--border-subtle)] bg-[var(--surface-subtle)] p-3">
                 <div className="text-xs text-text-muted">Gross pay</div>
                 <div className="mt-1 font-medium text-text-primary">{row.gross}</div>
               </div>
             </div>
 
             {row.issue ? (
-              <div className="mt-3 rounded-[12px] border border-[var(--attention-200)] bg-[var(--attention-50)] px-3 py-2 text-xs text-text-primary">
+              <StatusBadge tone="attention" size="sm" className="mt-3 inline-flex">
                 {row.issue}
-              </div>
+              </StatusBadge>
             ) : null}
-          </div>
+          </Link>
         ))}
       </div>
     </section>

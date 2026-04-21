@@ -1,18 +1,31 @@
 "use client";
 
 import { ChevronDown } from "lucide-react";
+import { cn } from "@/lib/utils";
 
-export function CompanySwitcher() {
+const companies = ["Acme Landscaping Inc", "Northline Electric Ltd", "Harbor Studio Co"];
+
+export function CompanySwitcher({ className }: { className?: string }) {
   return (
-    <button
-      type="button"
-      className="flex h-11 w-full items-center justify-between rounded-[12px] border border-[var(--border)] bg-[var(--surface)] px-3.5 text-sm font-medium text-text-primary transition-[background-color,border-color,color] duration-[160ms] [transition-timing-function:var(--ease-premium)] hover:border-[var(--border-strong)] hover:bg-[var(--surface-subtle)]"
+    <label
+      className={cn(
+        "group relative flex h-10 w-full items-center rounded-[12px] border border-[var(--border)] bg-white px-3 transition-[background-color,border-color,color] duration-[var(--motion-fast)] [transition-timing-function:var(--ease-premium)] hover:bg-[var(--surface-subtle)]",
+        className
+      )}
     >
-      <div className="flex flex-col items-start">
-        <span className="text-xs text-text-muted">Current company</span>
-        <span>Acme Inc</span>
-      </div>
-      <ChevronDown className="h-4 w-4 text-text-muted" />
-    </button>
+      <span className="mr-2 shrink-0 text-xs font-medium text-text-muted">Company</span>
+      <select
+        defaultValue={companies[0]}
+        className="h-full w-full appearance-none bg-transparent pr-7 text-sm font-medium text-text-primary focus:outline-none"
+        aria-label="Select company workspace"
+      >
+        {companies.map((company) => (
+          <option key={company} value={company}>
+            {company}
+          </option>
+        ))}
+      </select>
+      <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-text-muted transition-colors duration-[160ms] group-hover:text-text-secondary" />
+    </label>
   );
 }

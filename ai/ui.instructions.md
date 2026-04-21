@@ -7,12 +7,16 @@ applyTo: "**/app/**, **/pages/**, **/screens/**"
 ## Core principles
 - Calm, minimal, premium UI
 - One primary CTA per screen
-- Company context must always be visible in the app
+- Company context must always be visible in company-specific workflows
+- Dashboard overview is a multi-company page and should not force a company selector in the top header
 - Use Nuvra as the visible product/brand name
 
 ## Layout rules
 - Marketing: 1440px desktop frame, ~1200px content max-width
-- App shell: 1440px target frame, sidebar + fluid main content
+- App shell: fixed floating sidebar rail + fluid main content
+- Main workspace should not be centered like a marketing container
+- Left gap after the rail should be tight and intentional
+- Greeting and page content must share the same left alignment line
 - Use whitespace over borders
 - Avoid clutter and avoid stacking too many card layers
 

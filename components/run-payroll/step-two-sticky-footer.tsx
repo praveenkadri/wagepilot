@@ -19,7 +19,7 @@ export function StepTwoStickyFooter() {
             Back to pay period
           </button>
 
-          <button className={cn(buttonVariants({ variant: "primary", size: "md" }), "shadow-[var(--shadow-bronze)]")}>
+          <button className={cn(buttonVariants({ variant: "primary", size: "md" }))}>
             Continue to review
           </button>
         </div>

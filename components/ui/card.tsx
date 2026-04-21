@@ -24,7 +24,7 @@ export function Card({ className, compact = false, padding = "default", ...props
   return (
     <div
       className={cn(
-        "rounded-[16px] border border-[var(--border)] bg-[var(--surface)] shadow-none",
+        "rounded-[16px] border border-[var(--border-subtle)] bg-[var(--surface)] shadow-none",
         getPaddingClass(compact, padding),
         className
       )}

@@ -1,17 +1,17 @@
 @import "tailwindcss";
 
 :root {
-  --background: #faf7f4;
+  --background: #f6f7f8;
   --surface: #ffffff;
-  --surface-subtle: #fcfbfa;
-  --surface-soft: #f4efeb;
-  --surface-tint: #fcf8f5;
-  --border: #e8dfd8;
-  --border-subtle: #f4efeb;
-  --border-strong: #d9cec5;
+  --surface-subtle: #f8f9fa;
+  --surface-soft: #f3f4f6;
+  --surface-tint: #f9fafb;
+  --border: #e5e7eb;
+  --border-subtle: #eceff3;
+  --border-strong: #d1d5db;
   --text-primary: #1f1f1f;
-  --text-secondary: #6b6b6b;
-  --text-muted: #94877e;
+  --text-secondary: #5f6470;
+  --text-muted: #848a97;
   --text-on-brand: #ffffff;
 
   --bronze-100: #eadfd6;
@@ -49,8 +49,8 @@
   --surface-backdrop: rgba(255, 255, 255, 0.92);
   --surface-backdrop-strong: rgba(255, 255, 255, 0.96);
   --overlay-scrim: rgba(0, 0, 0, 0.16);
-  --bg-glow-soft: rgba(234, 223, 214, 0.28);
-  --bg-glow-strong: rgba(234, 223, 214, 0.45);
+  --bg-glow-soft: rgba(226, 232, 240, 0.4);
+  --bg-glow-strong: rgba(226, 232, 240, 0.6);
 
   --radius-sm: 10px;
   --radius-md: 12px;
@@ -74,7 +74,7 @@ html {
 
 body {
   margin: 0;
-  background: radial-gradient(circle at top left, var(--bg-glow-soft), transparent 26%), var(--background);
+  background: var(--background);
   color: var(--text-primary);
   font-family: var(--font-inter), Arial, Helvetica, sans-serif;
   text-rendering: optimizeLegibility;
@@ -140,8 +140,16 @@ textarea {
 
 .shell-grid {
   display: grid;
-  grid-template-columns: 240px minmax(0, 1fr);
+  grid-template-columns: 80px minmax(0, 1fr);
   min-height: 100vh;
+}
+
+.shell-grid-expanded {
+  grid-template-columns: 240px minmax(0, 1fr);
+}
+
+.shell-grid-collapsed {
+  grid-template-columns: 80px minmax(0, 1fr);
 }
 
 @media (max-width: 1024px) {
@@ -152,11 +160,9 @@ textarea {
 
 .page-shell {
   width: 100%;
-  max-width: 1200px;
-  margin-inline: auto;
   display: flex;
   flex-direction: column;
-  gap: 32px;
+  gap: 28px;
   padding-bottom: 32px;
 }
 
@@ -167,9 +173,9 @@ textarea {
 }
 
 .page-eyebrow {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.11em;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
   color: var(--text-muted);
 }
@@ -391,11 +397,11 @@ textarea {
 
 .data-table thead th {
   border-bottom: 1px solid var(--border);
-  padding: 12px 16px;
+  padding: 13px 16px;
   text-align: left;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
   color: var(--text-muted);
   background: var(--surface-subtle);
@@ -403,8 +409,8 @@ textarea {
 
 .data-table tbody td {
   border-bottom: 1px solid var(--border);
-  padding: 14px 16px;
-  font-size: 14px;
+  padding: 15px 16px;
+  font-size: 15px;
   color: var(--text-secondary);
 }
 
@@ -517,6 +523,18 @@ textarea {
   to {
     opacity: 1;
     transform: translateX(0);
+  }
+}
+
+@keyframes panel-fade {
+  from {
+    opacity: 0.75;
+    transform: translateY(3px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 

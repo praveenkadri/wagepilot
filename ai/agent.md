@@ -1,169 +1,193 @@
-# Wagepilot / Nuvra — Master Agent Entry
+# Wagepilot Agent Rules (Global)
 
-This file is the **single entrypoint for execution** for any AI agent working on this project.
-
-Do NOT interpret all files equally.
-Route decisions using the hierarchy below.
+These rules apply to ALL UI and layout decisions.
 
 ---
 
-## 0. Priority Order (Strict)
+## Mission
 
-1. `agent.md` (this file)
-2. `master-agent.md` (global operating rules + UX enforcement)
-3. `README.md` (canonical folder map + conflict resolution)
-4. `wagepilot_figma_tokens_import.md` (tokens, color, spacing, semantic intent)
-5. `wagepilot_figma_structure.md` (layout system, frame structure, component architecture)
-6. `nuvra_brand_spec.md` (brand identity, asset usage, visible brand behavior)
-7. Domain files (`product-rules.md`, `ui-rules.md`, `ui.instructions.md`, `payroll.instructions.md`, `components.instructions.md`, `backend.instructions.md`, `data.instructions.md`)
-8. Planning docs (`build-order.md`, `current-sprint.md`)
+Maintain a **calm, premium, fintech-grade product UI**.
 
-If conflicts exist → **higher file wins**.
+- whitespace-driven
+- low noise
+- consistent system
+- high trust
 
----
-
-## 1. Brand Context
-
-- External brand: **Nuvra**
-- Internal system/repo codename: **Wagepilot**
-- Tone: **calm, operational, premium, fintech-trustworthy**
-- Quality target: **Stripe / Wealthsimple level clarity and restraint**
-
-Use **Nuvra** in visible UI, auth, marketing, navigation labels, metadata, and product-facing copy.
-Use **Wagepilot** only where legacy repo, file names, package names, or internal docs still require it.
+Do NOT redesign product flows.
+Do NOT change business logic.
+Only refine structure, layout, and consistency.
 
 ---
 
-## 2. Non-Negotiable Design Rules
+## Theme Rules (Critical)
 
-- Bronze = brand + primary actions + calm attention
-- Red = failure only, never generic warning
-- Attention (amber) = review, incomplete, non-critical exceptions
-- Neutrals carry most of the UI
-- One dominant action per screen
-- Prefer whitespace over borders
-- No visual noise, no decorative clutter, no pseudo-enterprise heaviness
+- Base UI = white / neutral
+- Bronze = accent only
+- Beige MUST NOT be used as base UI
 
----
-
-## 3. Layout System (Canonical)
-
-- Desktop frame target: 1440px
-- Content max-width: 1200px where centered content is needed
-- Sidebar: 240px fixed in app shell
-- Main content: fluid
-- Right rail: optional only when it adds real utility
-- Follow token spacing only
-- Avoid arbitrary magic numbers unless implementation constraints require them
+Do NOT:
+- use warm/beige backgrounds
+- tint large surfaces
+- create muddy UI
 
 ---
 
-## 4. Payroll Flow (Canonical)
+## Navigation System (NEW STANDARD)
 
-Always enforce this structure:
+## Sidebar
 
-1. Select employees
-2. Enter pay
-3. Review
-4. Confirm / submit
-5. Success state
+Sidebar is a fixed app navigation rail.
 
-“Success” is a post-submit state, not a replacement for confirmation.
+Rules:
+- fixed position
+- never scrolls
+- all icons always visible
+- content scrolls independently
 
----
+Interaction:
+- collapsed: icon-only
+- expanded: icons + labels
 
-## 5. Token Usage (Critical)
+Hover:
+- same hover behavior in both states
+- soft neutral highlight
+- no boxed background styles
 
-Always use:
-- `Semantic/*` tokens for UI intent
-- `Component/*` tokens for reusable UI patterns
-- shared spacing, radius, and motion values
-
-Never:
-- hardcode hex values when tokens exist
-- invent one-off spacing/radius systems
-- use red for non-failure review states
-
-Primary references:
-- `wagepilot_figma_tokens_import.md`
-- `wagepilot_figma_structure.md`
+Do NOT:
+- use different hover styles for collapsed vs expanded
+- use heavy backgrounds
+- make sidebar feel like a component
 
 ---
 
-## 6. Component System Rules
+## Layout Alignment
 
-- Reuse existing components first
-- Do not create new variants unless necessary
-- Keep padding, radius, typography, and interaction states consistent
-- Shared components must stay generic and reusable
-- Feature logic should not leak into low-level UI primitives
+All dashboard content must align to ONE vertical grid.
 
-Reference:
-- `components.instructions.md`
-- `ui-rules.md`
+The following must share the same left start:
+- greeting
+- alerts
+- graph
+- tables
 
----
+Do NOT:
+- use separate containers with different padding
+- center content like a marketing page
 
-## 7. Interaction & Motion
+### Company / Workspace Context
 
-- Subtle only
-- No bounce, no playful motion, no exaggerated scaling
-- Max movement should feel restrained
-- Favor fade, elevation, and crisp state transitions
-- Motion must support confidence, not entertainment
+Company context MUST NOT live in the sidebar.
 
----
+It must be placed in the **top bar**.
 
-## 8. Decision Routing
+Top context includes:
+- company name
+- selector/dropdown
+- minimal metadata
 
-When building:
-- visible branding → `nuvra_brand_spec.md`
-- tokens/color/spacing → `wagepilot_figma_tokens_import.md`
-- layout and frame structure → `wagepilot_figma_structure.md`
-- UX behavior → `master-agent.md`
-- product rules and workflow behavior → `product-rules.md`
-- payroll specifics → `payroll.instructions.md`
-- components → `components.instructions.md`
-- backend/data safety → `backend.instructions.md`, `data.instructions.md`
-- implementation conventions → `implementation-rules.md`
-- accessibility requirements → `accessibility-rules.md`
-- testing bar → `testing-rules.md`
-- copy tone/labels → `copy-guidelines.md`
-- rename/rebrand work → `nuvra-migration-map.md`
-- repo placement → `repo-map.md`
+Do NOT:
+- duplicate company info across sidebar + page
+- create large company cards in sidebar
 
 ---
 
-## 9. Anti-Patterns (Strictly Avoid)
+## Company Detail Pattern
 
-- Using red for warnings or review states
-- Multiple primary CTAs on one surface
-- Dense UI with low whitespace
-- Random spacing values and ad hoc radii
-- Overuse of shadows or gradients
-- Dashboard screenshots in marketing hero
-- Inconsistent table, header, footer, or shell systems
-- Mixed Nuvra/Wagepilot naming in the same visible user flow without purpose
+A company detail page should behave like an account-detail page in a premium fintech app.
+
+Top summary:
+- primary metric: total revenue
+- secondary metric: total payroll
+
+Below:
+- recent operational activity
+- payroll and invoice events
+
+Right rail:
+- operational actions only
+- Create invoice
+- Run payroll
+- supporting company actions below
+
+--
+
+## Layout System
+
+- main content should have priority
+- sidebar should feel lightweight
+- right rail should feel secondary
+- spacing > borders
 
 ---
 
-## 10. Output Expectations
+## Cards
 
-Every output should feel:
-- calm
-- structured
-- minimal
-- high-trust
-- operationally clear
+- radius: 16px
+- soft border
+- white background
 
-If unsure → simplify, reduce noise, and keep hierarchy crisp.
+Variants:
+- default
+- soft
+- semantic (muted only)
+
+No beige cards.
 
 ---
 
-## 11. Final Enforcement Rule
+## Tables
 
-When multiple interpretations are possible:
+- one system only
+- no zebra rows
+- no tinted rows
+- clean white rows
+- subtle separators
 
-Choose the version closest to **Stripe / Wealthsimple**.
-Not louder. Not trendier.
-**Calmer, clearer, more precise.**
+---
+
+## Semantic States
+
+- muted only
+- no bright red/green/orange
+- no loud banners
+
+---
+
+## Sticky Footer
+
+- one consistent pattern
+- light
+- not visually heavy
+
+---
+
+## Forms
+
+- consistent inputs
+- no mixing styles
+
+---
+
+## Interaction
+
+- subtle motion only
+- no flashy animations
+- no spring-heavy effects
+
+---
+
+## What to Avoid
+
+- gradients
+- glassmorphism
+- heavy shadows
+- startup-style UI
+- visual clutter
+
+---
+
+## What to Aim For
+
+- Stripe-level clarity
+- Wealthsimple-level calm
+- Linear-level structure

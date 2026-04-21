@@ -17,16 +17,16 @@ export function ActionCard({
   return (
     <button
       className={cn(
-        "group w-full rounded-[28px] p-4 text-left transition-[background-color,border-color,transform,box-shadow] duration-150 [transition-timing-function:var(--ease-premium)] active:scale-[0.99] active:duration-[120ms] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--bronze-300)]",
+        "group w-full rounded-[16px] p-4 text-left transition-[background-color,border-color,transform] duration-[var(--motion-fast)] [transition-timing-function:var(--ease-premium)] active:scale-[0.99] active:duration-[var(--motion-press)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--bronze-300)]",
         muted
-          ? "border border-[var(--border)] bg-[var(--surface)] hover:-translate-y-px hover:border-[var(--border-strong)] hover:bg-[var(--surface-subtle)]"
-          : "border border-[var(--border)] bg-[var(--surface)] hover:-translate-y-px hover:border-[var(--border-strong)] hover:bg-[var(--surface-subtle)] hover:shadow-[var(--shadow-soft)]"
+          ? "border border-[var(--border)] bg-[var(--surface)] hover:-translate-y-px hover:bg-[var(--surface-subtle)]"
+          : "border border-[var(--border)] bg-[var(--surface)] hover:-translate-y-px hover:bg-[var(--surface-subtle)]"
       )}
     >
       <div className="flex items-start justify-between gap-4">
         <div className="max-w-[340px]">
           {tag ? (
-            <div className="mb-4 inline-flex rounded-full bg-[var(--surface)] px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-text-secondary">
+            <div className="mb-4 inline-flex rounded-full border border-[var(--border-subtle)] bg-[var(--surface-subtle)] px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-text-secondary">
               {tag}
             </div>
           ) : null}
@@ -52,7 +52,7 @@ export function ActionCard({
 
         <div
           className={cn(
-            "flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[var(--surface)] text-[var(--bronze-500)] transition-transform duration-150 [transition-timing-function:var(--ease-premium)] group-hover:translate-x-px"
+            "flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px] bg-[var(--surface)] text-[var(--bronze-500)] transition-transform duration-[var(--motion-fast)] [transition-timing-function:var(--ease-premium)] group-hover:translate-x-px"
           )}
         >
           <ChevronRight className="h-4 w-4" />

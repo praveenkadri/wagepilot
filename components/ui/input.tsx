@@ -29,7 +29,7 @@ export const CheckboxInput = React.forwardRef<HTMLInputElement, InputProps>(({ c
       ref={ref}
       type="checkbox"
       className={cn(
-        "h-4 w-4 rounded border-[var(--border-strong)] transition-colors duration-[160ms] [transition-timing-function:var(--ease-premium)]",
+        "h-4 w-4 rounded border-[var(--border-strong)] bg-[var(--surface)] text-[var(--bronze-500)] transition-[border-color,box-shadow,background-color] duration-[var(--motion-fast)] [transition-timing-function:var(--ease-premium)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--bronze-300)]",
         className
       )}
       {...props}

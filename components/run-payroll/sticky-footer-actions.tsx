@@ -42,7 +42,6 @@ export function StickyFooterActions({
           </Button>
           <Button
             size="md"
-            className="shadow-[var(--shadow-bronze)]"
             onClick={onPrimaryClick}
             disabled={primaryDisabled || primaryLoading}
           >

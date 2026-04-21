@@ -56,7 +56,7 @@ export function ReviewSummary({ totals, warningCount, excludedEmployeesCount }: 
       </dl>
 
       {excludedEmployeesCount > 0 ? (
-        <div className="mt-4 rounded-[12px] border border-[var(--attention-200)] bg-[var(--attention-50)] px-3.5 py-3 text-sm">
+        <div className="mt-4 rounded-[12px] border border-[var(--attention-200)] bg-[var(--attention-50)] px-4 py-3 text-sm">
           <p className="font-medium text-text-primary">
             {excludedEmployeesCount} employee{excludedEmployeesCount > 1 ? "s are" : " is"} excluded from this payroll.
           </p>

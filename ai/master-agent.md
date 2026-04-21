@@ -12,7 +12,8 @@ Global rules that all AI agents, coding agents, design assistants, and UI genera
 - Build for clarity, not complexity
 - Prefer minimal UI over feature-heavy UI
 - One primary CTA per screen
-- Always show active company context in the app
+- Always show active company context in company-specific workflows
+- Dashboard overview is the exception: it is a multi-company surface and should not force one active company into the top header
 - Multi-company safety is mandatory
 - Use whitespace over borders
 - Prefer calm, premium, operational design over loud or playful UI
@@ -44,9 +45,12 @@ Global rules that all AI agents, coding agents, design assistants, and UI genera
 - Avoid gradients, flashy motion, and decorative effects
 
 ## Layout rules
-- Marketing pages: design on a 1440px frame with content max-width around 1200px
-- App shell: design on a 1440px desktop frame with sidebar + fluid content area
-- Do not confuse frame size with content container width
+## Layout rules
+- Marketing pages may use centered max-width containers
+- App shell must NOT feel like a centered marketing container
+- App shell uses a fixed floating rail + fluid workspace
+- Main content should begin relatively close to the rail with premium but tight spacing
+- Dashboard pages should feel like an app workspace, not a centered website layout
 
 ## Payroll flow rule
 Canonical payroll flow:

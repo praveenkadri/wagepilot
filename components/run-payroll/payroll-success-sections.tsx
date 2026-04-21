@@ -68,10 +68,10 @@ export function NextStepsSection({ title, items }: NextStepsSectionProps) {
           {items.map((item, index) => (
             <li key={item.title} className="grid grid-cols-[18px_minmax(0,1fr)] gap-3">
               <div className="relative flex justify-center">
-                <span className="mt-[0.6rem] h-2.5 w-2.5 rounded-full bg-[var(--bronze-300)]" />
+                <span className="mt-2 h-2.5 w-2.5 rounded-full bg-[var(--bronze-300)]" />
                 {index < items.length - 1 ? (
                   <span
-                    className="absolute top-[1.03rem] h-[calc(100%-0.42rem)] w-px bg-[var(--border-subtle)]"
+                    className="absolute top-4 h-[calc(100%-0.5rem)] w-px bg-[var(--border-subtle)]"
                     aria-hidden="true"
                   />
                 ) : null}
@@ -101,11 +101,11 @@ export function ReportsAndActions({ reports, recommendedActions }: ReportsAndAct
       <h2 className="text-base font-medium tracking-[-0.01em] text-text-primary">Reports and documents</h2>
       <div className={cn("grid gap-4", hasRecommendedActions ? "xl:grid-cols-[minmax(0,1fr)_320px]" : "xl:grid-cols-1")}>
         <Card className="surface-card p-3 sm:p-4">
-          <ul className="divide-y divide-[var(--border)]">
+          <ul className="space-y-1">
             {reports.map((report) => (
               <li
                 key={report.id}
-                className="group flex cursor-pointer flex-col gap-2.5 rounded-lg px-2 py-2.5 transition-colors duration-150 hover:bg-[var(--surface-subtle)] sm:flex-row sm:items-start sm:justify-between"
+                className="group flex flex-col gap-2.5 rounded-lg px-2 py-2.5 transition-colors duration-[var(--motion-fast)] hover:bg-[var(--surface-subtle)] sm:flex-row sm:items-start sm:justify-between"
               >
                 <div>
                   <p className="text-sm font-medium text-text-primary">{report.title}</p>
@@ -117,11 +117,11 @@ export function ReportsAndActions({ reports, recommendedActions }: ReportsAndAct
                 {report.href ? (
                   <Link
                     href={report.href}
-                    className="inline-flex items-center gap-1.5 text-sm font-medium text-text-primary transition-colors duration-150 hover:text-[var(--bronze-600)] sm:mt-0.5"
+                    className="inline-flex items-center gap-1.5 text-sm font-medium text-text-primary transition-colors duration-[var(--motion-fast)] hover:text-[var(--bronze-600)] sm:mt-0.5"
                   >
                     <span>{report.actionLabel}</span>
                     <ChevronRight
-                      className="h-3.5 w-3.5 opacity-60 transition-transform duration-150 group-hover:translate-x-0.5"
+                      className="h-3.5 w-3.5 opacity-60 transition-transform duration-[var(--motion-fast)] group-hover:translate-x-0.5"
                       strokeWidth={1.9}
                     />
                   </Link>
@@ -141,18 +141,18 @@ export function ReportsAndActions({ reports, recommendedActions }: ReportsAndAct
         </Card>
 
         {hasRecommendedActions ? (
-          <Card className="surface-card p-3.5">
+          <Card className="surface-card p-4">
             <h3 className="text-sm font-semibold text-text-primary">Record actions</h3>
             <ul className="mt-3 space-y-2">
               {recommendedActions.map((action) => (
                 <li key={action.label}>
                   <Link
                     href={action.href}
-                    className="group flex items-center justify-between rounded-md px-1.5 py-1 text-sm text-text-secondary transition-[color,background-color] duration-150 hover:bg-[var(--surface-subtle)] hover:text-text-primary"
+                    className="group flex items-center justify-between rounded-md px-1.5 py-1 text-sm text-text-secondary transition-[color,background-color] duration-[var(--motion-fast)] hover:bg-[var(--surface-subtle)] hover:text-text-primary"
                   >
                     <span>{action.label}</span>
                     <ChevronRight
-                      className="h-3.5 w-3.5 opacity-55 transition-transform duration-150 group-hover:translate-x-0.5"
+                      className="h-3.5 w-3.5 opacity-55 transition-transform duration-[var(--motion-fast)] group-hover:translate-x-0.5"
                       strokeWidth={1.9}
                     />
                   </Link>
@@ -178,19 +178,19 @@ export function ReassuranceStrip({
   secondaryAction,
 }: ReassuranceStripProps) {
   return (
-    <section className="rounded-[12px] border border-[var(--border)] bg-[var(--surface-subtle)] px-4 py-2.5">
+    <section className="rounded-[12px] border border-[var(--border-subtle)] bg-[var(--surface-subtle)] px-4 py-2.5">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-sm text-text-secondary">{message}</p>
         <div className="flex items-center gap-3">
           <Link
             href={primaryAction.href}
-            className="text-sm font-medium text-text-primary transition-colors duration-150 hover:text-[var(--bronze-600)]"
+            className="text-sm font-medium text-text-primary transition-colors duration-[var(--motion-fast)] hover:text-[var(--bronze-600)]"
           >
             {primaryAction.label}
           </Link>
           <Link
             href={secondaryAction.href}
-            className="text-sm text-text-muted transition-colors duration-150 hover:text-text-secondary"
+            className="text-sm text-text-muted transition-colors duration-[var(--motion-fast)] hover:text-text-secondary"
           >
             {secondaryAction.label}
           </Link>

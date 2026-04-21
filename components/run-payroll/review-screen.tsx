@@ -153,7 +153,7 @@ export function ReviewScreen({
           Each amount reflects finalized earnings, deductions, and employer contributions.
           Payroll reports and employee statements are generated after submission.
         </p>
-        {hasPayrollToSubmit ? (
+      {hasPayrollToSubmit ? (
           <div className="mt-5 overflow-x-auto">
             <DataTable className="text-sm">
               <TableHead>
@@ -187,8 +187,8 @@ export function ReviewScreen({
               </TableBody>
             </DataTable>
           </div>
-        ) : (
-          <div className="mt-5 rounded-[12px] border border-[var(--attention-200)] bg-[var(--attention-50)] px-4 py-4 text-sm">
+      ) : (
+        <div className="mt-5 rounded-[12px] border border-[var(--attention-200)] bg-[var(--attention-50)] px-4 py-4 text-sm">
             <p className="font-medium text-text-primary">Payroll cannot be submitted until at least one employee is included.</p>
             <p className="mt-1 text-text-secondary">
               Return to pay details to include eligible employees for this period.
@@ -233,7 +233,7 @@ export function ReviewScreen({
         <p className="mt-3 text-xs text-text-secondary">Some reports are generated after payroll submission and may take a few minutes to appear.</p>
       ) : null}
 
-      <Card className="surface-subtle mt-6 px-6 py-5 shadow-none">
+      <Card className="surface-card mt-6 px-6 py-5">
         <label className="flex items-start gap-3 text-sm text-text-secondary">
           <CheckboxInput
             checked={confirmed}
@@ -295,7 +295,6 @@ export function ReviewScreen({
             </Button>
             <Button
               size="md"
-              className="shadow-[var(--shadow-bronze)]"
               onClick={submit}
               disabled={submitDisabled}
             >

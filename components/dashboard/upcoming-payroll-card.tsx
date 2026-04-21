@@ -34,7 +34,7 @@ export function UpcomingPayrollCard() {
               {["John Doe", "Sara Khan", "Mina Lee"].map((name) => (
                 <span
                   key={name}
-                  className="rounded-full border border-[var(--border)] bg-[var(--surface-subtle)] px-3 py-1.5 text-sm text-text-primary"
+                  className="rounded-full border border-[var(--border-subtle)] bg-[var(--surface-subtle)] px-3 py-1.5 text-sm text-text-primary"
                 >
                   {name}
                 </span>
@@ -44,7 +44,7 @@ export function UpcomingPayrollCard() {
           </div>
         </div>
 
-        <Card padding="compact" className="border-[var(--border)] bg-[var(--surface-subtle)] shadow-none">
+        <Card padding="compact" className="border-[var(--border)] bg-[var(--surface)] shadow-none">
           <div className="space-y-3 text-sm">
             <div className="flex items-center justify-between">
               <span className="text-text-secondary">Gross</span>

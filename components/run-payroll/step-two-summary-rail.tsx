@@ -3,7 +3,7 @@ import { StatusBadge } from "@/components/ui/status-badge";
 export function StepTwoSummaryRail() {
   return (
     <aside className="space-y-4 xl:sticky xl:top-24 xl:self-start">
-      <div className="surface-card p-6">
+      <div className="surface-card p-4">
         <div>
           <StatusBadge tone="attention" size="md">
             Payroll summary
@@ -31,7 +31,7 @@ export function StepTwoSummaryRail() {
           </div>
         </div>
 
-        <div className="mt-6 rounded-2xl border border-[var(--border)] bg-[var(--surface-subtle)] p-4">
+        <div className="mt-4 rounded-[16px] border border-[var(--border-subtle)] bg-[var(--surface-subtle)] p-4">
           <div className="text-xs font-semibold uppercase tracking-[0.12em] text-text-muted">
             Pay period
           </div>
@@ -42,19 +42,19 @@ export function StepTwoSummaryRail() {
         </div>
       </div>
 
-      <div className="surface-card p-6">
+      <div className="surface-card p-4">
         <h3 className="text-base font-semibold tracking-[-0.01em] text-text-primary">
           Review checks
         </h3>
 
         <ul className="mt-4 space-y-3 text-sm text-text-secondary">
-          <li className="rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2">
+          <li className="rounded-[12px] border border-[var(--border-subtle)] bg-[var(--surface-subtle)] px-3 py-2">
             Overtime spikes verified
           </li>
-          <li className="rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2">
+          <li className="rounded-[12px] border border-[var(--border-subtle)] bg-[var(--surface-subtle)] px-3 py-2">
             Reimbursements attached to receipts
           </li>
-          <li className="rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2">
+          <li className="rounded-[12px] border border-[var(--border-subtle)] bg-[var(--surface-subtle)] px-3 py-2">
             Bank accounts still valid
           </li>
         </ul>

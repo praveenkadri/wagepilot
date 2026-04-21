@@ -107,7 +107,7 @@ export function PayPeriodForm({
   };
 
   return (
-    <div className="space-y-6 animate-[payroll-enter_200ms_ease-out]">
+    <div className="space-y-6 animate-[payroll-enter_200ms_var(--ease-premium)]">
       <header className="page-header">
         <p className="page-eyebrow">Run payroll</p>
         <h1 className="page-title">Set your pay period</h1>
@@ -249,7 +249,7 @@ export function PayPeriodForm({
           ) : null}
 
           {duplicatePeriod ? (
-            <div className="rounded-[12px] border border-[var(--attention-200)] bg-[var(--attention-50)] px-3.5 py-3">
+            <div className="rounded-[12px] border border-[var(--attention-200)] bg-[var(--attention-50)] px-4 py-3">
               <p className="text-sm font-medium text-text-primary">A payroll may already exist for this pay period.</p>
               <p className="mt-1 text-sm text-text-secondary">Review existing payroll before creating another run to avoid duplicates.</p>
               <div className="mt-3 flex flex-wrap items-center gap-2">
@@ -262,7 +262,7 @@ export function PayPeriodForm({
           ) : null}
         </Card>
 
-        <Card className="surface-subtle h-fit p-6 shadow-none">
+        <Card className="surface-card h-fit p-6">
           <h3 className="text-[1.05rem] font-semibold tracking-[-0.018em] text-text-primary">
             {scenario === "first-run" ? "Your first payroll run" : "What happens next"}
           </h3>
@@ -296,7 +296,6 @@ export function PayPeriodForm({
             </Button>
             <Button
               size="md"
-              className="shadow-[var(--shadow-bronze)]"
               onClick={continueFlow}
               disabled={isContinuing || workflowBlockedByScenario || (duplicatePeriod && !allowDuplicate)}
             >

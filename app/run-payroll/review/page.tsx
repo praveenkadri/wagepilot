@@ -20,7 +20,7 @@ export default function RunPayrollReviewPage({ searchParams }: RunPayrollReviewP
 
   return (
     <AppShell>
-      <div className="page-shell gap-0 animate-[payroll-step-transition_240ms_var(--ease-premium)]">
+      <div className="page-shell gap-6 animate-[payroll-step-transition_240ms_var(--ease-premium)]">
         <ReviewScreen forceZeroPayroll={forceZeroPayroll} scenario={reviewScenario} initialState={initialState} />
       </div>
     </AppShell>
